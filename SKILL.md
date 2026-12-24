@@ -15,7 +15,7 @@ Three sources, joined and rewritten for working tools: Taste Skill (direction, r
 |---|---|
 | Any change to a screen, or a review of one | [references/principles.md](references/principles.md), and the file in [house/](house/) for the team's settled decisions |
 | Review, score, "what is wrong with this" | [references/critique.md](references/critique.md) |
-| New screen, redesign, website | [references/directions.md](references/directions.md) |
+| New screen, redesign, website, or any major change | [references/directions.md](references/directions.md) |
 | A screen with study inputs, results, runs, comparisons or networks, for a change or a review | [references/engineering-screens.md](references/engineering-screens.md) |
 | Running the checker | [references/checker.md](references/checker.md) |
 | "Write me a /goal", or work that will take many turns | [references/goal-prompts.md](references/goal-prompts.md) |
@@ -29,7 +29,7 @@ When rules disagree, this order wins: the person's request, the tool's own `CLAU
 - *Persuade:* the person is deciding. Bold is welcome. See directions.md.
 - *Read:* the person wants to understand. Structure leads.
 
-**Is it a refinement or a redesign?** A refinement keeps the look, behavior and wording outside the problem. A redesign replaces the concept, so the person picks a direction from pictures first. If the concept is what is wrong, say that before polishing.
+**Is it a refinement or a redesign?** A refinement keeps the look, behavior and wording outside the problem. A redesign replaces the concept. A redesign, a new screen or any other major change (layout, navigation, order of steps, how results or errors are shown) starts with four designs and one pick; see step 4. If the concept is what is wrong, say that before polishing.
 
 ## The loop
 
@@ -39,7 +39,8 @@ When rules disagree, this order wins: the person's request, the tool's own `CLAU
    For a desktop window (Electron, WebView2) started with `--remote-debugging-port=<port>`: `node scripts/look.mjs --attach <port> --out <new folder>`. Use a separate copy with its own data folder, never a window that is in the middle of work.
    Then open the pictures. The numbers do not say whether a screen is clear.
 3. **Score.** By eye first, then with the `look.mjs` results and the checker. Give a score out of 40 and findings from P0 to P3.
-4. **Fix in this order:**
+4. **Draw four designs, choose one, say why.** For every major change, before any product code: four designs that differ in organization, each as a picture with real labels, scored the same way. Then choose exactly one and give the reason. directions.md has the method. A small fix inside the present layout skips this step.
+5. **Build the chosen one, fixing in this order:**
    1. blocked tasks, lost work, misleading results
    2. missing states: empty, loading, failed, stale, disabled
    3. what leads, grouping and the number of steps
@@ -47,8 +48,8 @@ When rules disagree, this order wins: the person's request, the tool's own `CLAU
    5. spacing, type, color and finish
 
    Remove before adding. Fix the cause once, in the shared part or token, not on each screen.
-5. **Prove.** Take the same pictures again (`--compare <the first folder>` lists every control that was lost or changed), repeat the task by keyboard, try the edge cases, run the tool's tests, and score again.
-6. **Weakest view.** Find the worst state or size left and fix that before stopping.
+6. **Prove.** Take the same pictures again (`--compare <the first folder>` lists every control that was lost or changed), repeat the task by keyboard, try the edge cases, run the tool's tests, and score again.
+7. **Weakest view.** Find the worst state or size left and fix that before stopping.
 
 Try an idea by injecting CSS into the running screen before building it. List what got worse beside what got better.
 
@@ -65,4 +66,4 @@ For work longer than a few turns, offer a filled-in `/goal` from goal-prompts.md
 
 **Review only:** use the report in critique.md, with one set of pictures and one score.
 
-**After a change:** before and after pictures by number, both scores, what was fixed, what was left and why, and which sizes, themes and states were not checked. If the project sets a shorter report format, follow it and keep the detail in the project's files.
+**After a change:** before and after pictures by number, both scores, for a major change the four designs with the one chosen and why, what was fixed, what was left and why, and which sizes, themes and states were not checked. If the project sets a shorter report format, follow it and keep the detail in the project's files.

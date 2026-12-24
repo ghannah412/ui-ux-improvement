@@ -15,6 +15,7 @@ Run `git clone https://github.com/ghannah412/ui-ux-improvement ~/.claude/skills/
 ## Use
 
 - "Review this screen", "this form is confusing" or "make this easier to use".
+- For a major change it draws four designs, chooses one and says why. You can pick another.
 - "Write me a /goal for the settings page". Paste what comes back.
 
 ## What is inside

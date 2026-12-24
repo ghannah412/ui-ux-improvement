@@ -43,16 +43,16 @@ Stop after 25 turns, or earlier if two rounds in a row raise nothing, and give t
 
 ## Design a new screen or redesign one
 
-Run this as two goals, because the choice in the middle is the person's.
+Run this as two goals, so the person can see the four designs and the choice before anything is built.
 
 ```
 /goal Use references/directions.md in the ui-ux-improvement skill for [SCREEN OR FEATURE].
 
-Done means these are shown in this conversation: the five-line brief; three existing tools studied, with the one idea taken from each; three directions that differ in what leads and how the screen divides, each drawn with real labels and data marked as invented, at [SIZES]; each scored out of 40 with its main weakness; and one recommended, with what each costs to build.
+Done means these are shown in this conversation: the five-line brief; three existing tools studied, with the one idea taken from each; four designs, A to D, that differ in what leads and how the screen divides, each drawn with real labels and data marked as invented, with a picture of each at [SIZES]; each scored out of 40 with its main weakness and what it costs to build; and exactly one chosen, with the reason it does the task best, one line on why each of the other three was not chosen, and how its weakness will be handled.
 Do not write product code. Stop after 12 turns.
 ```
 
-After the choice, use the first goal with these two changes: item 1 becomes "the chosen direction's picture and its scorecard", and item 2 requires 32 or more plus every part of the brief found on the screen within a few seconds.
+Then use the first goal for the chosen design, or for another if the person prefers it, with these two changes: item 1 becomes "the chosen design's picture and its scorecard", and item 2 requires 32 or more plus every part of the brief found on the screen within a few seconds.
 
 ## Review only
 
