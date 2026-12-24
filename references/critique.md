@@ -65,7 +65,7 @@ Give every finding one line with: a number, a severity, the picture and place, w
 - **P2** an annoyance with a way round it.
 - **P3** finish. List only the few that matter.
 
-If a person would ask a colleague about it, it is at least P1. For each question scored below 4, name the findings whose fixes would raise it.
+If a person would ask a colleague about it, it is at least P1. For each question scored below 4, name the findings whose fixes would raise it, and mark each one as fixable now or as needing the owner, with the reason. "Needs the owner" is only for what cannot be built without a fact, a claim or a settled decision of theirs; a wording or brand choice is built with the safest default and listed.
 
 ## Report
 

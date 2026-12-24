@@ -27,7 +27,7 @@ How it works, from the Claude Code documentation:
 
 Done means ALL of these are shown in this conversation:
 1. A "before" scorecard made with references/critique.md BEFORE any edit: score out of 40, mental load count, numbered findings with P0 to P3, and the pictures it was made from at [SIZES].
-2. An "after" scorecard made the same way from new pictures of the running screen: at least 32 out of 40 and at least 6 points above "before" (or 36 or more), mental load 0 or 1, and no P0 or P1 open.
+2. An "after" scorecard made the same way from new pictures of the running screen, graded by a reader who has not seen Claude's own score (another model or a new subagent, told to be strict): at least 32 out of 40 and at least 6 points above "before" (or 36 or more), mental load 0 or 1, and no P0 or P1 open.
 3. Every "before" finding listed again as fixed, or left with a reason. None dropped, merged or lowered in severity to pass.
 4. scripts/look.mjs output (scripts/measure.js for an app it cannot open) at each size and theme, compared with the first run so no control was lost: no sideways scroll, no cut-off value, no control off screen, or a reason for each one left.
 5. The Impeccable checker's output at each size, with every fold, tab and menu opened, each result fixed or explained.
@@ -37,8 +37,8 @@ Done means ALL of these are shown in this conversation:
 
 Must not change: calculated values, solver or data code, what any control does, settled decisions in house/, or files outside this screen.
 If a check cannot run, say so; it does not count as passed.
-If a choice belongs to me, take the safest default, list it, and carry on.
-Stop after 25 turns, or earlier if two rounds in a row raise nothing, and give the scorecard, what is left and why.
+If a choice belongs to me, build the safest default, list it so I can reverse it, and carry on. Leave a finding to me only when it cannot be built without a fact or a decision that only I have, and say which question it holds down.
+Stop after 25 turns, or earlier if every question is 4 or two rounds in a row raise nothing, and give each round's scorecard, what is left and why.
 ```
 
 ## Design a new screen or redesign one

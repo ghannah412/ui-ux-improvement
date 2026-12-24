@@ -48,12 +48,21 @@ When rules disagree, this order wins: the person's request, the tool's own `CLAU
    5. spacing, type, color and finish
 
    Remove before adding. Fix the cause once, in the shared part or token, not on each screen.
-6. **Prove.** Take the same pictures again (`--compare <the first folder>` lists every control that was lost or changed), repeat the task by keyboard, try the edge cases, run the tool's tests, and score again.
+6. **Prove.** Take the same pictures again (`--compare <the first folder>` lists every control that was lost or changed), repeat the task by keyboard, try the edge cases, run the tool's tests, and score again. Where the tool has tests, add a check for each fix. A check written for a fix often finds that the fix is wrong.
 7. **Weakest view.** Find the worst state or size left and fix that before stopping.
+8. **Go round again.** For every question still below 4, list the findings that hold it down, fix them, and prove again. Handing a finding to the owner does not finish it. See "When to stop".
 
 Try an idea by injecting CSS into the running screen before building it. List what got worse beside what got better.
 
 For work longer than a few turns, offer a filled-in `/goal` from goal-prompts.md. The person has to type it.
+
+## When to stop
+
+Stop when every scored question is 4, or when two rounds in a row raise nothing. A run that fixes the easy findings and reports the rest has not done the job, whatever its report says.
+
+**Build it, then list it.** If a fix changes the owner's wording, a label, a name or a brand choice, build the safest version and list it so they can reverse it. Do not leave it as a question. Leave a finding to the owner only when it cannot be built without something only they have: a fact or figure, a claim about their own work, a decision the project's records have settled, or a product the screen copies as it is. Put those to them as one question at the end, each with the question it holds down.
+
+**Your own score is not the result.** Before reporting an "after" score, have the screen graded by a reader who has not seen your score: another model, or a new subagent, given the rubric, the pictures and the code, and told to be strict. Report that reader's number. Where it is lower than yours, its findings are the next round. Ask it, for each question below 4, whether it can reach 4 without the owner; when the answer is no for every one, the run is finished.
 
 ## Limits
 
@@ -66,4 +75,4 @@ For work longer than a few turns, offer a filled-in `/goal` from goal-prompts.md
 
 **Review only:** use the report in critique.md, with one set of pictures and one score.
 
-**After a change:** before and after pictures by number, both scores, for a major change the four designs with the one chosen and why, what was fixed, what was left and why, and which sizes, themes and states were not checked. If the project sets a shorter report format, follow it and keep the detail in the project's files.
+**After a change:** before and after pictures by number, both scores and each round's score from the independent reader, for a major change the four designs with the one chosen and why, what was fixed, every wording or brand choice made by default so the owner can reverse it, what was left and why, for each question below 4 what holds it down and whether that is fixable now or the owner's, and which sizes, themes and states were not checked. If the project sets a shorter report format, follow it and keep the detail in the project's files.
