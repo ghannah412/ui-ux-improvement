@@ -42,6 +42,15 @@ When rules disagree, this order wins: the person's request, the tool's own `CLAU
 
 ## The loop
 
+Every plan or task list made from this skill names these, each as its own line:
+
+- the Impeccable critique by a separate reader, **before any change**, and again after every round
+- the Taste pass, before and after every round
+- the checker, before and after every round
+- the independent grade by a new reader every round
+- the stop: top mark on every scored question, or only the owner can lift what is left
+- the limit: 40 turns, or 50 for a redesign, unless the person set another. It is already set, so do not ask for one
+
 1. **Understand.** Look at the screen and read the records, then write the brief. Ask only what is truly the owner's to decide. See the next section.
 2. **Look.** Open the real screen and do the task. Take numbered pictures at every size it ships in. For anything a browser can open, one command does this, in both themes (a desktop window is shown in its current theme), at desktop and phone sizes, with the measurements and the keyboard path:
    `node scripts/look.mjs <file or address> --out <new folder> --open`
@@ -71,14 +80,27 @@ The request says what bothers someone. It rarely says who uses the screen, what 
 
 1. **Look and read first.** Open the screen and do the task. Read the project's records (`CLAUDE.md`, `DECISIONS.md`, `TODO.md`, earlier reviews) and `house/`.
 2. **Write the brief** in a few plain lines: who uses it, the one task, where they get stuck now, what success looks like, how far to go, what must stay. Mark each line as *known* (say where from) or *assumed*. These lines are what every later choice is judged against, and they go to the independent reader too.
-3. **Ask only what is the owner's.** That is: spending money, deleting something for good, replacing their brand or look, or a fact only they have. Put it as one question, as a pop-up (AskUserQuestion) where there is one, with the context, two to four answers and the default marked. Everything else gets the most sensible answer, written down as assumed.
+3. **Ask only what is the owner's.** That is: spending money, deleting something for good, replacing their brand or look, or a fact only they have. Put it as one question, as a pop-up (AskUserQuestion) where there is one, with the context, two to four answers and the default marked. Everything else gets the most sensible answer, written down as assumed: who the visitor is, which design to build and whether to work on a copy are yours to decide. The limit is in "When to stop".
 4. **Carry on.** Do not wait for the brief to be approved, and do not wait for an answer while there is work that does not depend on it. If nobody answers, take the default: keep the present brand, spend nothing, delete nothing, leave the missing fact out rather than invent it. Go through the whole loop, a redesign included, and list what was assumed so the owner can reverse it.
 
 If the owner asks to be consulted first, or a tool's own rules require approval for a kind of change, do that. When an answer or a correction arrives, change the brief and whatever it affects. A `/goal` with its brief filled in, or an `/objective` contract, is already the brief.
 
 ## When to stop
 
-Stop when the independent reader gives every scored question a 4, or says for each one below 4 that only the owner can lift it. Nothing else ends the run: not a good score, not a flat round, not "the rest is minor". A run that fixes the easy findings and reports the rest has not done the job.
+Stop when the independent reader gives every scored question a 4, or says for each one below 4 that only the owner can lift it. Only the limit below can end it sooner: not a good score, not a flat round, not "the rest is minor". A run that fixes the easy findings and reports the rest has not done the job.
+
+**These are not stops.** Do the thing on the right and keep going. A plan that lists any of them as a reason to stop is wrong.
+
+| What happens | What to do |
+|---|---|
+| A fact, claim, figure or brand choice only the owner has is missing | Leave it out, note which question it holds down, carry on with the rest |
+| The checker or `look.mjs` cannot run | Say so in the table of what ran, use the eye and `scripts/measure.js`, carry on |
+| No separate reader can be started | Review it yourself, write "not independent" beside the score, carry on |
+| Two readers disagree on taste | The written brief decides; put it in the next reader's settled choices |
+| A fix would change a calculated value or an owner's claim | Do not make that fix; find another, carry on |
+| Several rounds have gone by, or the score stood still | Start the next round, up to the limit |
+
+**The limit.** 40 turns, or 50 for a redesign, the same as the `/goal` templates, unless the person set another. Reaching it is not finishing: say "stopped at the limit", with each round's score, what is left and why.
 
 **Build it, then list it.** If a fix changes the owner's wording, a label or a name, build the safest version and list it so they can reverse it. Do not leave it as a question. Leave a finding to the owner only when it cannot be built without something only they have: a fact or figure, a claim about their own work, a decision the project's records have settled, a change of brand, money, or a product the screen copies as it is. Put those to them as one question at the end, each with the scored question it holds down.
 
