@@ -4,6 +4,8 @@ The score exists to find the next fix and to prove a change helped. Score honest
 
 ## Method
 
+Have the person's confirmed brief first ("Understand before you start" in SKILL.md): a score means little without knowing who the screen is for and what they came to do.
+
 1. Look at the real running screen, with sample or public data. A review made from code is not a review.
 2. Capture every size and theme the tool ships in. Number the pictures ("1 ... before") and use the numbers in findings and questions.
 3. **Eye first.** Do one real task from start to result, open the pictures and score, before reading any of the printed measurements or checker results. If the task cannot be finished (review only, a live study, no license), go as far as the last safe step, and say where you stopped. A checker's list pulls attention to small things.

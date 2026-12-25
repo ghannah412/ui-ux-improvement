@@ -24,6 +24,7 @@ How it works, from the Claude Code documentation:
 
 ```
 /goal Use the ui-ux-improvement skill on [SCREEN] in [TOOL], for this task: [TASK, from first click to result].
+Agreed with me already, so do not ask again: [WHO USES IT; WHAT GOES WRONG NOW; WHAT SUCCESS LOOKS LIKE; HOW FAR TO GO; WHAT MUST STAY].
 
 Done means ALL of these are shown in this conversation:
 1. A "before" scorecard made with references/critique.md BEFORE any edit: score out of 40, mental load count, numbered findings with P0 to P3, and the pictures it was made from at [SIZES].
@@ -47,6 +48,7 @@ Run this as two goals, so the person can see the four designs and the choice bef
 
 ```
 /goal Use references/directions.md in the ui-ux-improvement skill for [SCREEN OR FEATURE].
+Agreed with me already, so do not ask again: [WHO USES IT AND FOR WHAT; WHAT SUCCESS LOOKS LIKE; WHAT MUST STAY; WHAT WOULD MAKE IT WRONG].
 
 Done means these are shown in this conversation: the five-line brief; three existing tools studied, with the one idea taken from each; four designs, A to D, that differ in what leads and how the screen divides, each drawn with real labels and data marked as invented, with a picture of each at [SIZES]; each scored out of 40 with its main weakness and what it costs to build; and exactly one chosen, with the reason it does the task best, one line on why each of the other three was not chosen, and how its weakness will be handled.
 Do not write product code. Stop after 12 turns.
@@ -57,9 +59,9 @@ Then use the first goal for the chosen design, or for another if the person pref
 ## Review only
 
 ```
-/goal Review [SCREEN] with references/critique.md in the ui-ux-improvement skill. Done means this conversation shows the pictures at [SIZES], the score out of 40 with a reason for each question, the mental load count, the three walks, measure.js and checker output, every finding with severity and fix, and what was not checked. Change no files. Stop after 8 turns.
+/goal Review [SCREEN] with references/critique.md in the ui-ux-improvement skill. Agreed with me already, so do not ask again: [WHO USES IT; THEIR TASK; WHAT PROMPTED THIS REVIEW]. Done means this conversation shows the pictures at [SIZES], the score out of 40 with a reason for each question, the mental load count, the three walks, measure.js and checker output, every finding with severity and fix, and what was not checked. Change no files. Stop after 8 turns.
 ```
 
 ## Before handing one over
 
-Fill in every bracket from the real tool. Read each "done" item and ask how someone could satisfy it without improving the screen; close that gap. Check that no item asks for proof the judge cannot see. If the work needs an approved checklist and an independent grader, use that kind of tool instead of a goal.
+Ask the questions first ("Understand before you start" in SKILL.md): a goal runs without stopping for answers, so a misunderstanding costs the whole run. Then fill in every bracket from the confirmed answers and the real tool. Read each "done" item and ask how someone could satisfy it without improving the screen; close that gap. Check that no item asks for proof the judge cannot see. If the work needs an approved checklist and an independent grader, use that kind of tool instead of a goal.

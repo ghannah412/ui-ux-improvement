@@ -3,6 +3,7 @@
 | Feature | Files | Grep for |
 |---|---|---|
 | When the skill loads, the order of work, the report | `SKILL.md` | `description:`, `## Report` |
+| Questions until the request is understood | `SKILL.md`, `references/goal-prompts.md` | `## Understand before you start`, `Agreed with me already` |
 | Score out of 40, severities P0 to P3 | `references/critique.md` | `## The ten questions`, `## Findings` |
 | Design rules and directions | `references/principles.md`, `references/directions.md`, `references/engineering-screens.md` | headings |
 | Four designs, one chosen with a reason | `SKILL.md` step 4, `references/directions.md` | `Draw four designs`, `Choose one and give the reason` |
