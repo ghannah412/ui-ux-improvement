@@ -100,7 +100,7 @@ The test for a working screen: someone who uses tools like this one trusts it at
 
 Rethink the layout for each size; do not squeeze it. Decide it by window size, never by a click.
 
-- Check the sizes the tool ships to. For office tools that is 1920x1080 and 1080x1920. For websites add a 390 px phone.
+- Check the sizes the tool ships to. For office tools that is 1920x1080 and 1080x1920. For websites add phones: 390x844 and 360x640.
 - On an upright monitor, look for columns too narrow to read, floating panels that cover the main view, and blank space below a table that stops early. Give the height to the main table, plot, map or log.
 - On a wide monitor, cap paragraph and field widths.
 - Keep the main action visible without scrolling at every size, and test 200% zoom.

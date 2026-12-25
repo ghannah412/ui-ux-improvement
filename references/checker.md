@@ -1,8 +1,10 @@
 # Running the Impeccable checker
 
-Impeccable's checker reads a page or its source and lists known design defects: low contrast, tiny text, cut-off text, nested cards, uneven spacing, overlapping text, decorative glow and others. It gives evidence, not a verdict. A clean result does not mean a good screen.
+Impeccable's checker reads a page or its source and lists known design defects: low contrast, tiny text, cut-off text, nested cards, uneven spacing, overlapping text, decorative glow and others. It gives evidence, not a verdict. A clean result does not mean a good screen, and it does not mean the screen passed Impeccable: that takes the critique in [critique.md](critique.md), done by a separate reader. Report a clean run as "the checker found nothing", with the version, the sizes and the time.
 
-This skill uses the checker alone. It does not install Impeccable's own skill, its edit hook or its reports.
+**A result belongs to the look it was run on.** After any visual change, run it again before quoting it.
+
+This file is about the checker alone. The skill does not install Impeccable's own skill, its edit hook or its reports.
 
 ## Set up once
 
@@ -23,7 +25,7 @@ Keep the version pinned. Moving to a new one is a deliberate step: read its rele
 
 ## Run it
 
-**With `look.mjs` (use this first).** It opens the page in its own hidden browser, so it covers every size and both themes:
+**With `look.mjs` (use this first).** It opens the page in its own hidden browser, so it covers every size and both themes. For an address or a file that is 1920x1080, 1080x1920, 390x844 and 360x640 (the last two as a phone with touch); for a desktop window (`--attach`), the first two:
 
 ```sh
 node scripts/look.mjs "<file or address>" --out <new folder> --open --checker <scratch folder>
@@ -34,7 +36,8 @@ node scripts/look.mjs "<file or address>" --out <new folder> --open --checker <s
 | `--open` | Also checks with every fold open |
 | `--do "<js>"` | Runs this in the page first, to reach a tab, a filled-in form or an error |
 | `--compare <earlier folder>` | Lists controls gone, changed or added since then |
-| `--sizes`, `--themes`, `--floor`, `--tabs` | Window sizes, light or dark, smallest text allowed, how many Tab presses to follow |
+| `--sizes` | Window sizes, in place of the ones above. For a tool in a browser that never ships to a phone, use `--sizes 1920x1080,1080x1920` and say so in the report. Under 768 px wide counts as a phone |
+| `--themes`, `--floor`, `--tabs` | Light or dark, smallest text allowed, how many Tab presses to follow |
 
 **A desktop window:** start a separate copy with `--remote-debugging-port=<port>` and its own data folder, put it in the state to check, then use `--attach <port>` in place of the address (`--target` picks a window by title). It looks at that state at each size, does not reload or close the window, and shows the theme the window is in.
 
@@ -48,6 +51,8 @@ It uses an empty browser profile, so a page behind a sign-in shows its sign-in. 
 # one page, at each size the tool ships in
 npx --no-install impeccable detect --json --viewport 1920x1080 "<address or path of the page>"
 npx --no-install impeccable detect --json --viewport 1080x1920 "<address or path of the page>"
+npx --no-install impeccable detect --json --viewport 390x844 "<address or path of the page>"
+npx --no-install impeccable detect --json --viewport 360x640 "<address or path of the page>"
 
 # one element: contrast, size, focus ring
 npx --no-install impeccable detect --element "#run" "<address or path of the page>"
@@ -75,7 +80,7 @@ Confirm each one on the picture, then fix it, or record why it stays. Rules that
 | Rule | On a working screen |
 |---|---|
 | `overused-font` | Ignore. A familiar or system font is right for a tool. |
-| `em-dash-overuse`, `marketing-buzzword`, `aphoristic-cadence` | Only for text pages. |
+| `em-dash-overuse`, `marketing-buzzword`, `aphoristic-cadence` | Only for text pages and pages that persuade; there, fix them. |
 | `flat-type-hierarchy` | Judge by eye. Tools use smaller steps than websites. |
 | `undersized-ui-text`, `tiny-text` | Follow the tool's own text floor. |
 | `dark-glow`, `design-system-*` | Check the tool's settled decisions first. |

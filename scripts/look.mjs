@@ -7,7 +7,8 @@
 //   node look.mjs --attach <port> [--target <part of the window title>] --out <folder> [options]
 //     --attach looks at a desktop window (Electron, WebView2) started with --remote-debugging-port=<port>,
 //     in the state it is in now. It does not reload or close it, and gives back its size and scroll position.
-//     --sizes 1920x1080,1080x1920   window sizes
+//     --sizes 1920x1080,390x844     window sizes. Without it: 1920x1080, 1080x1920 and two phones, 390x844 and
+//                                   360x640; for --attach the two desktop sizes. Under 768 wide is a phone, with touch.
 //     --themes light,dark           color themes to ask the page for
 //     --open                        also open every fold (details element) and check again
 //     --do "<javascript>"           run this in the page first, to reach a state (a filter, an error)
@@ -34,7 +35,7 @@ if (!target || target.startsWith('--') || !out) {
 }
 const url = attach ? target : /^(https?|file):/.test(target) ? target : pathToFileURL(path.resolve(target)).href;
 if (url.startsWith('file:') && !existsSync(fileURLToPath(url))) { console.error('No such file: ' + target); process.exit(1); }
-const sizes = opt('sizes', '1920x1080,1080x1920').split(',').map((s) => s.split('x').map(Number));
+const sizes = opt('sizes', attach ? '1920x1080,1080x1920' : '1920x1080,1080x1920,390x844,360x640').split(',').map((s) => s.split('x').map(Number));
 if (sizes.some(([w, h]) => !(w > 0 && h > 0))) { console.error('--sizes must look like 1920x1080,1080x1920'); process.exit(1); }
 const themes = opt('themes', attach ? 'as-shown' : 'light,dark').split(',');
 const steps = args.includes('--open') ? ['as opened', 'all folds open'] : ['as opened'];
@@ -149,6 +150,7 @@ async function visit(mine, at) {
     if (attach) await b.run(KEEP);
     for (const [w, h] of mine) for (const theme of themes) {
       await b.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 768 });
+      await b.send('Emulation.setTouchEmulationEnabled', { enabled: w < 768 && !attach });
       if (theme !== 'as-shown') await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
       if (attach) { await wait(900); await b.run(`${MAIN}.scrollTop = 0; 1`); await wait(200); }
       else {
@@ -213,7 +215,7 @@ report.views = visits.flatMap((v) => v.value);
 report.errors = [...new Set(report.errors)];
 
 writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 1), 'utf8');
-console.log('Page: ' + url + '\nPictures and report.json: ' + path.resolve(out) + '\n');
+console.log('Page: ' + url + '\nTaken: ' + report.taken + ' (out of date after any visual change)\nPictures and report.json: ' + path.resolve(out) + '\n');
 const said = new Map();
 for (const v of report.views) {
   const m = v.measure, lines = [];

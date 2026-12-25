@@ -4,7 +4,11 @@ The score exists to find the next fix and to prove a change helped. Score honest
 
 ## Method
 
-Have the person's confirmed brief first ("Understand before you start" in SKILL.md): a score means little without knowing who the screen is for and what they came to do.
+This is Impeccable's critique, rewritten. It is a required part of every review and of every "prove" step. Impeccable's checker is a separate thing and does not replace it.
+
+Have the brief first ("Understand before you start" in SKILL.md): a score means little without knowing who the screen is for and what they came to do.
+
+**Two assessments that do not see each other.** One is the design review: a separate reader (a new subagent or another model) with the brief in [grader-brief.md](grader-brief.md), who has not seen the builder's notes, an earlier score or the checker's list. The other is the instruments: `look.mjs` and the checker. Join them only when both are finished. If no separate reader can be started, do the design review first and yourself, and write "not independent" beside the score.
 
 1. Look at the real running screen, with sample or public data. A review made from code is not a review.
 2. Capture every size and theme the tool ships in. Number the pictures ("1 ... before") and use the numbers in findings and questions.
@@ -12,7 +16,25 @@ Have the person's confirmed brief first ("Understand before you start" in SKILL.
 4. **Then the instruments.** Run `scripts/look.mjs`, or `scripts/measure.js` pasted into an app it cannot open, and the checker ([checker.md](checker.md)). Confirm each result on the picture; both report things that are intended.
 5. Merge. Say which findings only the eye found and which only the instruments found.
 
-For a high-stakes screen, give the second look to someone, or a separate agent, who has not seen the first score.
+## First: could it belong to anyone?
+
+Answer this before scoring and before seeing any checker result. Cover the name and logo. Could an unrelated product, or a rival in the same trade, use this screen unchanged? Look at the arrangement, the wording, the pictures and what can be done on it. Say **made for this** or **could be anyone's**, and name the two or three things that decide it.
+
+Working tools are meant to feel familiar, so for them ask it of the content: does it lead with this person's task and data, or with a layout any tool could have?
+
+## The opening of a page that persuades
+
+For a landing page, a product page or any page where the visitor is deciding. Judge the first screen alone, at desktop and at phone size, as a stranger. Quote what is on the page for each.
+
+| Check | Passes when | Fails when |
+|---|---|---|
+| The visitor's own situation comes first | The first thing read is something the visitor recognizes from their own day, or a thing they can start on about themselves | It opens on a statement about the owner: who they are, what they believe, how good they are |
+| The offer is understood | A stranger can say in one sentence what is sold and to whom, without scrolling | It takes a guess, or needs the next section |
+| One clear action | One main action, the one people came for, in working form where possible | Several equal buttons, or a link that only points at the action elsewhere |
+| Proof only this product has | The working thing, a real result or real work | Claims, adjectives, a row of figures with no source |
+| Made for this | The page would be wrong for a rival | Swap the name and it still fits: a headline, a sentence, two buttons, three cards |
+
+Any "fails" is a P1 finding at least. While one is open, questions 2 and 8 below cannot score above 2, and the page has not passed, whatever the total. Moving the owner's statement lower and putting the visitor's situation first is a fix; making the statement shorter or larger is not.
 
 ## The ten questions, 0 to 4 each
 
@@ -31,9 +53,24 @@ For a high-stakes screen, give the second look to someone, or a separate agent, 
 | 9 | Do errors lead to a fix? | Names the item, the cause if known, the fix, keeps the input |
 | 10 | Is help there when needed? | Explanations in place, a worked example, no manual needed for the main task |
 
-Bands: 36 to 40 excellent · 28 to 35 good · 20 to 27 acceptable, needs work · 12 to 19 poor · under 12 start again.
+What separates a 3 from a 4:
 
-Mark a question "n/a" with a reason if it truly does not apply, and give the total out of the questions scored.
+| # | 3 | 4 |
+|---|---|---|
+| 1 | Most actions answer; a small gap | Every action answers and progress is always visible |
+| 2 | An occasional term needs context | Reads as the user would say it, throughout |
+| 3 | Most things can be left or undone | Undo, cancel, back and Escape work everywhere, and Back keeps what was entered |
+| 4 | An occasional difference, nothing confusing | One system; nothing behaves unexpectedly |
+| 5 | Most mistakes are blocked | Limits and defaults make mistakes nearly impossible |
+| 6 | Most things can be found | Nothing has to be remembered |
+| 7 | Good keyboard use, some choices kept | Several paths, batch work and shortcuts that stay out of a beginner's way |
+| 8 | Slight noise | Nothing could be removed |
+| 9 | Names the problem and a next step | Points at the item, offers the fix, keeps the work |
+| 10 | Good help, mostly by task | The right help at the moment it is needed |
+
+Bands, by share of the points that apply: 90% and up excellent (36 of 40) · 70% good (28) · 50% acceptable, needs work (20) · 30% poor (12) · below that start again.
+
+Mark a question "n/a" with a one-line reason if it truly does not apply, and give the total out of the questions scored: eight questions are out of 32, never 40. On a page that persuades, 7 and 10 often do not apply. "n/a" is never a way to drop a low score, and the same questions stay scored from round to round.
 
 ## Mental load
 
@@ -48,15 +85,27 @@ Count the "no" answers. 0 or 1 is fine, 2 or 3 needs work, 4 or more is a seriou
 7. Is rare detail out of the way until wanted?
 8. Is each term either known to the user or explained in place?
 
+## The feeling of it
+
+Name the best moment, the worst moment and how it ends. Where the person might hesitate (paying, sending, handing over details, trusting a result), say what reassures them there. If nothing does, that is a finding.
+
 ## Walk it as three people
 
-Walk the same task as each and record exact places where they stop.
+Walk the same task as each and record exact places where they stop. For a working tool use these three.
 
 - **First day.** Knows the field, has never opened this tool. Is the first action clear in five seconds? Which word would they have to ask about? Do they know it worked?
 - **Every day.** Does this 20 times a day. How many clicks for the common case? Is there a keyboard path and a batch path? What is asked again that the tool already knows?
 - **Must defend it.** Has to explain the result to a reviewer. Can they tell where the number came from, what was not checked, and whether it is current?
 
-Then try to break it: an empty result, one item, thousands of items, the longest real name, a negative value, a missing value, a failed run, a second fast click, going back halfway, keyboard only.
+For a page that persuades, use these instead:
+
+- **First visit.** Takes every word literally and has never heard of this. What do they think is sold? Which word stops them?
+- **On a phone, interrupted.** One thumb, comes back an hour later. Is the main action in reach, are targets 44 px, is what they entered still there?
+- **Tries to break it.** Taps what is already selected, goes back, reloads, types nonsense.
+
+In both cases also walk it with the keyboard and at 200% zoom, for someone who cannot use a mouse or see small text.
+
+Then try to break it: the first tap on every control that starts already set, Back and then forward, a reload halfway, an empty result, one item, thousands of items, the longest real name, a negative value, a missing value, a failed run, a second fast click, going back halfway, keyboard only.
 
 ## Findings
 
@@ -67,11 +116,11 @@ Give every finding one line with: a number, a severity, the picture and place, w
 - **P2** an annoyance with a way round it.
 - **P3** finish. List only the few that matter.
 
-If a person would ask a colleague about it, it is at least P1. For each question scored below 4, name the findings whose fixes would raise it, and mark each one as fixable now or as needing the owner, with the reason. "Needs the owner" is only for what cannot be built without a fact, a claim or a settled decision of theirs; a wording or brand choice is built with the safest default and listed.
+If a person would ask a colleague about it, it is at least P1. For each question scored below 4, name the findings whose fixes would raise it, and mark each one as fixable now or as needing the owner, with the reason. "Needs the owner" is only for what cannot be built without a fact, a claim or a settled decision of theirs; a wording choice is built with the safest default and listed. For each question below 4, write which findings earn the next point, such as "F3, F7 -> 3". Never bundle or cap findings: each one has to be checked again next round.
 
 ## Report
 
-1. Score out of 40, mental load count and one sentence on the biggest problem.
+1. The table of what ran (SKILL.md), "made for this" or "could be anyone's", for a persuade page the opening check, then the score, the mental load count and one sentence on the biggest problem.
 2. Two or three things that work and must survive the change.
 3. The three to five fixes that matter most, in order.
 4. All findings.
@@ -79,4 +128,4 @@ If a person would ask a colleague about it, it is at least P1. For each question
 
 **When controls were moved, prove none was lost.** List every control's name, type, value and state before and after, and compare the two lists.
 
-After fixing, score again the same way and show both scores. A score that rose without a visible change on the picture is wrong. The target is 40: keep going round by round ("When to stop" in SKILL.md). The person who made the fixes does not give the final score.
+After fixing, score again the same way and show both scores. A score that rose without a visible change on the picture is wrong. The target is every scored question at 4 (40 of 40 when all ten apply): keep going round by round ("When to stop" in SKILL.md). The person who made the fixes does not give the final score.

@@ -3,9 +3,13 @@
 | Feature | Files | Grep for |
 |---|---|---|
 | When the skill loads, the order of work, the report | `SKILL.md` | `description:`, `## Report` |
-| Questions until the request is understood | `SKILL.md`, `references/goal-prompts.md` | `## Understand before you start`, `Agreed with me already` |
+| Brief written from the records, only the owner's questions asked | `SKILL.md`, `references/goal-prompts.md` | `## Understand before you start`, `The brief, so do not ask again` |
+| What may be said to have run, re-run after a visual change | `SKILL.md`, `references/checker.md` | `## What may be said to have run`, `belongs to the look` |
+| Opening check for pages that persuade, swap test | `references/critique.md`, `references/directions.md` | `## The opening of a page that persuades`, `Open on the visitor` |
+| Taste rules and copy tells | `references/taste-pass.md` | headings |
+| What the separate reader is given | `references/grader-brief.md` | `## The brief to paste` |
 | Score out of 40, severities P0 to P3 | `references/critique.md` | `## The ten questions`, `## Findings` |
-| Keep going round by round until 40, a fresh reader each round | `SKILL.md` step 8 and `## When to stop`, last line of `references/critique.md` | `Go round again`, `Each round, a reader`, `The target is 40` |
+| Keep going until every question is 4 or only the owner can lift it, a new reader each round | `SKILL.md` step 8 and `## When to stop`, last line of `references/critique.md` | `Go round again`, `Each round, a new reader`, `The target is every scored question` |
 | Design rules and directions | `references/principles.md`, `references/directions.md`, `references/engineering-screens.md` | headings |
 | Four designs, one chosen with a reason | `SKILL.md` step 4, `references/directions.md` | `Draw four designs`, `Choose one and give the reason` |
 | `/goal` prompts | `references/goal-prompts.md` | headings |
