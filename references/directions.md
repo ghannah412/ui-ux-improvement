@@ -23,7 +23,7 @@ Each tool may have one signature element that helps the task, such as a limit li
 
 These have a different job, so some rules change.
 
-- **Open on the visitor, not the owner.** The first thing read is the visitor's own situation: a thing that happens in their day, a cost they pay, a question they arrived with, or a working piece they can use about themselves. A statement about the owner ("I build...", "The company that...", a belief, a slogan, a list of strengths) does not open the page. It goes lower, beside the proof. All five opening checks in [critique.md](critique.md) must pass, on a desktop and on a phone.
+- **Open on the visitor, not the owner.** The first thing read is the visitor's own situation: a thing that happens in their day, a cost they pay, a question they arrived with, or a working piece they can use about themselves. A statement about the owner ("I build...", "The company that...", a belief, a slogan, a list of strengths) does not open the page. It goes lower, beside the proof. All five persuade checks in [critique.md](critique.md) must pass, on a desktop and on a phone.
 - **Swap test.** Put a rival's name on the page. If it still fits, it is not finished: change what leads, not the colors.
 - The offer and the next step are clear within three seconds. One subject or idea leads, with at most one short paragraph.
 - Show something only this product can show: the working thing, a real result, real work. Not a list of claims.

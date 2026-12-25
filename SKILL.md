@@ -38,7 +38,7 @@ When rules disagree, this order wins: the person's request, the tool's own `CLAU
 - *Persuade:* the person is deciding. Bold is welcome. See directions.md.
 - *Read:* the person wants to understand. Structure leads.
 
-**Is it a refinement or a redesign?** A refinement keeps the look, behavior and wording outside the problem. A redesign replaces the concept. A redesign, a new screen or any other major change (layout, navigation, order of steps, how results or errors are shown) starts with four designs and one pick; see step 4. If the concept is what is wrong, say that before polishing. A page that persuades and fails the opening check in critique.md (it opens on its owner, it could be anyone's) has the wrong concept: treat it as a redesign, not as new wording in the same layout.
+**Is it a refinement or a redesign?** A refinement keeps the look, behavior and wording outside the problem. A redesign replaces the concept. A redesign, a new screen or any other major change (layout, navigation, order of steps, how results or errors are shown) starts with four designs and one pick; see step 4. If the concept is what is wrong, say that before polishing. When a screen fails the opening check in critique.md because the wrong thing leads (a work screen that opens on summary cards instead of the task, a guide that opens on background, a sales page that opens on its owner), the concept is wrong: treat it as a redesign, not as new wording in the same layout.
 
 ## The loop
 
@@ -47,7 +47,7 @@ When rules disagree, this order wins: the person's request, the tool's own `CLAU
    `node scripts/look.mjs <file or address> --out <new folder> --open`
    For a desktop window (Electron, WebView2) started with `--remote-debugging-port=<port>`: `node scripts/look.mjs --attach <port> --out <new folder>`. Use a separate copy with its own data folder, never a window that is in the middle of work.
    Then open the pictures. The numbers do not say whether a screen is clear.
-3. **Score.** By eye first, then the Taste pass, then the `look.mjs` results and the checker. Start a separate reader for the Impeccable critique now, before any change, with the brief in grader-brief.md; the builder does not do this part. Give the score and findings from P0 to P3. On a persuade page, do the opening check in critique.md before anything else.
+3. **Score.** By eye first, then the Taste pass, then the `look.mjs` results and the checker. Start a separate reader for the Impeccable critique now, before any change, with the brief in grader-brief.md; the builder does not do this part. Give the score and findings from P0 to P3. Do the opening check in critique.md for this kind of screen before anything else.
 4. **Draw four designs, choose one, say why.** For every major change, before any product code: four designs that differ in organization, each as a picture with real labels, scored the same way. Then choose exactly one, give the reason, and carry on to build it without waiting. directions.md has the method. A small fix inside the present layout skips this step.
 5. **Build the chosen one, fixing in this order:**
    1. blocked tasks, lost work, misleading results

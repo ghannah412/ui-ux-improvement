@@ -5,7 +5,7 @@
 | When the skill loads, the order of work, the report | `SKILL.md` | `description:`, `## Report` |
 | Brief written from the records, only the owner's questions asked | `SKILL.md`, `references/goal-prompts.md` | `## Understand before you start`, `The brief, so do not ask again` |
 | What may be said to have run, re-run after a visual change | `SKILL.md`, `references/checker.md` | `## What may be said to have run`, `belongs to the look` |
-| Opening check for pages that persuade, swap test | `references/critique.md`, `references/directions.md` | `## The opening of a page that persuades`, `Open on the visitor` |
+| Opening check for work, reading and persuade screens, swap test | `references/critique.md`, `references/directions.md` | `## The opening check, for every kind of screen`, `Open on the visitor` |
 | Taste rules and copy tells | `references/taste-pass.md` | headings |
 | What the separate reader is given | `references/grader-brief.md` | `## The brief to paste` |
 | Score out of 40, severities P0 to P3 | `references/critique.md` | `## The ten questions`, `## Findings` |

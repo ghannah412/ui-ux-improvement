@@ -30,7 +30,7 @@ The brief, so do not ask again: [WHO USES IT; WHAT GOES WRONG NOW; WHAT SUCCESS 
 Done means ALL of these are shown in this conversation:
 1. A "before" scorecard made BEFORE any edit: pictures at [SIZES], score, mental load, numbered findings P0 to P3.
 2. An "after" grade from a new reader (new subagent or another model) given references/grader-brief.md and no earlier score or notes: 4 on every scored question, or for each one below 4 its own statement that only the owner can lift it and what is needed. Mental load 0 or 1, no P0 or P1 open.
-3. That reader's Impeccable critique (references/critique.md): "made for this" or "could be anyone's", and for a page that persuades the five opening checks, all passing at desktop and phone size, each quoting the page.
+3. That reader's Impeccable critique (references/critique.md): "made for this" or "could be anyone's", and the opening check for this kind of screen, every line passing at each size it ships in, each quoting the screen.
 4. The Taste pass (references/taste-pass.md) line by line: holds, fixed, or n/a.
 5. The table of what ran: checker, Impeccable critique, Taste pass, independent grade, each with the build or time, all later than the last visual change. A clean checker result is not "passed Impeccable".
 6. Every finding from every round listed as fixed, or left with a reason. None dropped, merged or lowered to pass.
@@ -57,7 +57,7 @@ First show: the five-line brief; three existing tools studied, with the one idea
 Done means these are also shown in this conversation:
 1. Every part of the brief found on the built screen, with the picture.
 2. A grade from a new reader (new subagent or another model) given references/grader-brief.md and no earlier score or notes: 4 on every scored question, or for each one below 4 its own statement that only the owner can lift it and what is needed. No P0 or P1 open.
-3. That reader's Impeccable critique: "made for this" or "could be anyone's", and for a page that persuades the five opening checks passing at desktop and phone size, each quoting the page.
+3. That reader's Impeccable critique: "made for this" or "could be anyone's", and the opening check for this kind of screen, every line passing at each size it ships in, each quoting the screen.
 4. The Taste pass (references/taste-pass.md) line by line: holds, fixed, or n/a.
 5. The table of what ran: checker, Impeccable critique, Taste pass, independent grade, each later than the last visual change.
 6. For a redesign, scripts/look.mjs compared with the old screen: every control kept, or listed as removed with the reason.
@@ -73,7 +73,7 @@ If the person asked to choose the design themselves, end the first part with "Do
 ## Review only
 
 ```
-/goal Review [SCREEN] with the ui-ux-improvement skill. The brief, so do not ask again: [WHO USES IT; THEIR TASK; WHAT PROMPTED THIS REVIEW; WHAT IS ASSUMED]. Done means this conversation shows: the pictures at [SIZES]; the Impeccable critique and the score from a separate reader given references/grader-brief.md, with a reason for each question, the mental load count and the three walks; for a page that persuades, the five opening checks; the Taste pass line by line; look.mjs and checker output; the table of what ran and when; every finding with severity and fix; and what was not checked. A clean checker result is not "passed Impeccable". Change no files. Stop after 12 turns.
+/goal Review [SCREEN] with the ui-ux-improvement skill. The brief, so do not ask again: [WHO USES IT; THEIR TASK; WHAT PROMPTED THIS REVIEW; WHAT IS ASSUMED]. Done means this conversation shows: the pictures at [SIZES]; the Impeccable critique and the score from a separate reader given references/grader-brief.md, with a reason for each question, the mental load count and the three walks; the opening check for this kind of screen; the Taste pass line by line; look.mjs and checker output; the table of what ran and when; every finding with severity and fix; and what was not checked. A clean checker result is not "passed Impeccable". Change no files. Stop after 12 turns.
 ```
 
 ## Before handing one over

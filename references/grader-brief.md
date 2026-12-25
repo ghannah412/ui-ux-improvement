@@ -2,7 +2,7 @@
 
 The reported score comes from this reader, not from the person who made the changes. Use a new one each round: a new subagent or another model. A mid-priced model is enough; it must be able to see pictures and, best, drive a browser.
 
-**Give it:** the filled-in brief below; the pictures at every size, as files it can open; the running address or file; the code folder, read only; and the paths of `critique.md`, `taste-pass.md`, `principles.md` and, for a page that persuades, the websites part of `directions.md`.
+**Give it:** the filled-in brief below; the pictures at every size, as files it can open; the running address or file; the code folder, read only; and the paths of `critique.md`, `taste-pass.md`, `principles.md` and, where they fit, `engineering-screens.md` (studies and results) or the websites part of `directions.md` (pages that persuade).
 
 **Never give it:** the builder's notes, findings or scores, any earlier score, the checker's list, what was changed this round, or what score is hoped for. Do not start it as a copy of this conversation, because that carries all of them.
 
@@ -24,12 +24,12 @@ NOT THE PRODUCT'S FAULT ON THIS COMPUTER: [FOR EXAMPLE A SERVICE THAT IS OFF HER
 HOW TO MEASURE: a tap target is the area a tap lands on, not the drawn box. [OTHER RULES].
 SIZES IT SHIPS IN: [FOR EXAMPLE 1920x1080, 1080x1920, 390x844, 360x640], THEMES: [..].
 
-Read these first: [PATHS OF critique.md, taste-pass.md, principles.md, AND directions.md FOR A PERSUADE PAGE].
+Read these first: [PATHS OF critique.md, taste-pass.md, principles.md, engineering-screens.md FOR STUDY OR RESULTS SCREENS, directions.md FOR A PERSUADE PAGE].
 
 Do this in order.
 1. Look at the first screen only, for five seconds. Write what it is, what is offered, and what you would do next.
 2. Cover the name. Say "made for this" or "could be anyone's", and why.
-3. If KIND is persuade: the five opening checks in critique.md, at desktop and phone size, quoting the page for each. Any failure is at least P1 and holds questions 2 and 8 at 2.
+3. The opening check in critique.md for this KIND, at every size it ships in, quoting the screen for each line. Any failure is at least P1 and holds questions 2 and 8 at 2.
 4. Do the task from start to finish. At every size it ships in, also try: the first tap on every control that starts already set or filled in; Back, then forward; a reload halfway; everything cleared, so the empty state shows; the smallest and largest values; a wrong value; the keyboard alone.
 5. Go down taste-pass.md line by line: holds, broken (where, and the fix), or n/a.
 6. Score the ten questions 0 to 4 with critique.md, one line of evidence each. Mark one n/a only if it truly does not apply. Count mental load. Walk it as the three people.

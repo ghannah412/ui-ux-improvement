@@ -22,9 +22,38 @@ Answer this before scoring and before seeing any checker result. Cover the name 
 
 Working tools are meant to feel familiar, so for them ask it of the content: does it lead with this person's task and data, or with a layout any tool could have?
 
-## The opening of a page that persuades
+## The opening check, for every kind of screen
 
-For a landing page, a product page or any page where the visitor is deciding. Judge the first screen alone, at desktop and at phone size, as a stranger. Quote what is on the page for each.
+Judge what is seen first, alone, at every size it ships in, as someone who has not seen it before. Quote what is on the screen for each line. Use the table for the kind of screen it is; an app with a sales page and a settings page uses one for each.
+
+Any "fails" is a P1 finding at least. While one is open, questions 2 and 8 below cannot score above 2, and the screen has not passed, whatever the total.
+
+### A screen people work in
+
+Apps, dashboards, forms, settings, results, tables, maps.
+
+| Check | Passes when | Fails when |
+|---|---|---|
+| The person's task comes first | The largest or strongest thing is what they came to do, or the answer they came for | A welcome, a logo, a title, summary cards or settings lead, and the task is below or behind them |
+| They know where they are | The item, case, date or person being shown is named beside the content | It has to be remembered or worked out |
+| The next action is clear | One main action stands out and says what it does, or the screen plainly needs none | Several equal buttons, or the action is in a menu |
+| The state is true | Empty, loading, old, failed and done each look different and say so | An old or empty view looks like a good result |
+| Made for this task | The arrangement follows this task's own order and data | A stock layout: a row of cards, a chart, a table, whatever the task |
+
+### A page people read
+
+Guides, articles, help, reports.
+
+| Check | Passes when | Fails when |
+|---|---|---|
+| The answer or subject comes first | The reader knows in one sentence what they will get | It opens on background, a greeting or the author |
+| The shape is visible | Headings say what each part says, and a part can be found again | Headings are labels, or there are none |
+| It can be read | 45 to 75 characters a line, and nothing competes with the text | Wide lines, side panels or pop-ups pull the eye away |
+| The source is clear | Who says it and when, where that matters | A claim with no source or date |
+
+### A page that persuades
+
+Landing pages, product pages, any page where the visitor is deciding.
 
 | Check | Passes when | Fails when |
 |---|---|---|
@@ -34,7 +63,7 @@ For a landing page, a product page or any page where the visitor is deciding. Ju
 | Proof only this product has | The working thing, a real result or real work | Claims, adjectives, a row of figures with no source |
 | Made for this | The page would be wrong for a rival | Swap the name and it still fits: a headline, a sentence, two buttons, three cards |
 
-Any "fails" is a P1 finding at least. While one is open, questions 2 and 8 below cannot score above 2, and the page has not passed, whatever the total. Moving the owner's statement lower and putting the visitor's situation first is a fix; making the statement shorter or larger is not.
+Moving the owner's statement lower and putting the visitor's situation first is a fix; making the statement shorter or larger is not.
 
 ## The ten questions, 0 to 4 each
 
@@ -120,7 +149,7 @@ If a person would ask a colleague about it, it is at least P1. For each question
 
 ## Report
 
-1. The table of what ran (SKILL.md), "made for this" or "could be anyone's", for a persuade page the opening check, then the score, the mental load count and one sentence on the biggest problem.
+1. The table of what ran (SKILL.md), "made for this" or "could be anyone's", the opening check for this kind of screen, then the score, the mental load count and one sentence on the biggest problem.
 2. Two or three things that work and must survive the change.
 3. The three to five fixes that matter most, in order.
 4. All findings.
