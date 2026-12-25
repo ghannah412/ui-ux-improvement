@@ -4,6 +4,8 @@ The score exists to find the next fix and to prove a change helped. Score honest
 
 ## Method
 
+Have the person's confirmed brief first ("Understand before you start" in SKILL.md): a score means little without knowing who the screen is for and what they came to do.
+
 1. Look at the real running screen, with sample or public data. A review made from code is not a review.
 2. Capture every size and theme the tool ships in. Number the pictures ("1 ... before") and use the numbers in findings and questions.
 3. **Eye first.** Do one real task from start to result, open the pictures and score, before reading any of the printed measurements or checker results. If the task cannot be finished (review only, a live study, no license), go as far as the last safe step, and say where you stopped. A checker's list pulls attention to small things.
@@ -65,7 +67,7 @@ Give every finding one line with: a number, a severity, the picture and place, w
 - **P2** an annoyance with a way round it.
 - **P3** finish. List only the few that matter.
 
-If a person would ask a colleague about it, it is at least P1. For each question scored below 4, name the findings whose fixes would raise it.
+If a person would ask a colleague about it, it is at least P1. For each question scored below 4, name the findings whose fixes would raise it, and mark each one as fixable now or as needing the owner, with the reason. "Needs the owner" is only for what cannot be built without a fact, a claim or a settled decision of theirs; a wording or brand choice is built with the safest default and listed.
 
 ## Report
 
@@ -77,4 +79,4 @@ If a person would ask a colleague about it, it is at least P1. For each question
 
 **When controls were moved, prove none was lost.** List every control's name, type, value and state before and after, and compare the two lists.
 
-After fixing, score again the same way and show both scores. A score that rose without a visible change on the picture is wrong. The target is 40: keep going round by round (SKILL.md, step 8). The person who made the fixes does not give the final score.
+After fixing, score again the same way and show both scores. A score that rose without a visible change on the picture is wrong. The target is 40: keep going round by round ("When to stop" in SKILL.md). The person who made the fixes does not give the final score.
