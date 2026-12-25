@@ -77,4 +77,4 @@ If a person would ask a colleague about it, it is at least P1. For each question
 
 **When controls were moved, prove none was lost.** List every control's name, type, value and state before and after, and compare the two lists.
 
-After fixing, score again the same way and show both scores. A score that rose without a visible change on the picture is wrong.
+After fixing, score again the same way and show both scores. A score that rose without a visible change on the picture is wrong. The target is 40: keep going round by round (SKILL.md, step 8). The person who made the fixes does not give the final score.

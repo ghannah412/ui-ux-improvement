@@ -49,7 +49,12 @@ When rules disagree, this order wins: the person's request, the tool's own `CLAU
 
    Remove before adding. Fix the cause once, in the shared part or token, not on each screen.
 6. **Prove.** Take the same pictures again (`--compare <the first folder>` lists every control that was lost or changed), repeat the task by keyboard, try the edge cases, run the tool's tests, and score again.
-7. **Weakest view.** Find the worst state or size left and fix that before stopping.
+7. **Weakest view.** Find the worst state or size left and fix that.
+8. **Go again until 40.** The goal is 40 out of 40, not one round. After each round, give the new state to someone, or a separate agent, who has not seen any earlier score. Ask for the score and, for every question below 4, the exact change that would make it a 4. Fix those in the order of step 5 and go again. Stop only at 40, or when every missing point is named with what blocks it: a decision that belongs to the person, a settled choice of the project, or something that cannot be checked here. Never raise a score to finish. A point with no visible change on the picture is not a point.
+   - Each fresh reviewer finds a new list, so the score can stand still for a round while the product gets better. Report the score and the list both; do not read a flat score as no progress.
+   - Give every reviewer the same brief: the settled choices of the project, what on the machine is not the product's fault, and how to measure (a tap target is what a tap lands on, not the drawn box).
+   - Ask each reviewer which missing points need a decision only the person can make, and report those by name.
+   - After each round, run every earlier check again before the next review: a fix can break the thing beside it.
 
 Try an idea by injecting CSS into the running screen before building it. List what got worse beside what got better.
 
@@ -66,4 +71,4 @@ For work longer than a few turns, offer a filled-in `/goal` from goal-prompts.md
 
 **Review only:** use the report in critique.md, with one set of pictures and one score.
 
-**After a change:** before and after pictures by number, both scores, for a major change the four designs with the one chosen and why, what was fixed, what was left and why, and which sizes, themes and states were not checked. If the project sets a shorter report format, follow it and keep the detail in the project's files.
+**After a change:** before and after pictures by number, both scores for every round, who gave each one, and for any point short of 40 what blocks it, for a major change the four designs with the one chosen and why, what was fixed, what was left and why, and which sizes, themes and states were not checked. If the project sets a shorter report format, follow it and keep the detail in the project's files.
