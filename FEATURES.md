@@ -15,6 +15,9 @@
 | Four designs, one chosen with a reason | `SKILL.md` step 4, `references/directions.md` | `Draw four designs`, `Choose one and give the reason` |
 | `/goal` prompts | `references/goal-prompts.md` | headings |
 | Pictures at each size and theme, keyboard path, control compare | `scripts/look.mjs` | `--attach`, `--compare`, `--do`, `--screens`, `FOCUS`, `MAIN`, `KEEP`, `BACK` |
-| Text size, cut-off text, sideways scroll, controls off screen | `scripts/measure.js` | `smallText`, `cutText`, `controlsOffScreen` |
+| Text size, cut-off text, sideways scroll, controls off screen or over each other | `scripts/measure.js` | `smallText`, `cutText`, `controlsOffScreen`, `controlsOverlapping` |
 | Outside checker (Impeccable), desktop windows | `references/checker.md` | `--checker`, `Desktop apps` |
 | A team's own decisions | `house/` | `your-team.md` |
+| The original Impeccable and Taste files, which to read when, what does not apply | `references/sources.md`, `sources.json`, `scripts/sources.mjs` | `fetchRepo`, `fetchChecker`, `--check` |
+| Every program of both skills at once | `scripts/instruments.mjs`, `scripts/serve.mjs` | `jobs.push`, `kitOnly`, `weight`, `--compare` |
+| Each run improves the skill, for any skill | `SKILL.md`, `## Every run improves this skill`; `scripts/loop.mjs` | `briefing`, `holds`, `runNow` |

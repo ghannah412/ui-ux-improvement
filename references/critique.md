@@ -4,11 +4,11 @@ The score exists to find the next fix and to prove a change helped. Score honest
 
 ## Method
 
-This is Impeccable's critique, rewritten. It is a required part of every review and of every "prove" step. Impeccable's checker is a separate thing and does not replace it.
+The critique itself is run from Impeccable's original `critique.md` and `critique-rubric.md` ([sources.md](sources.md)). This page adds what they do not have: the opening check for each kind of screen, the people to walk a working tool as, and how findings feed the next round. Its scoring table is a summary for reading a report; where it differs from the original rubric, the original wins.
 
 Have the brief first ("Understand before you start" in SKILL.md): a score means little without knowing who the screen is for and what they came to do.
 
-**Two assessments that do not see each other.** One is the design review: a separate reader (a new subagent or another model) with the brief in [grader-brief.md](grader-brief.md), who has not seen the builder's notes, an earlier score or the checker's list. The other is the instruments: `look.mjs` and the checker. Join them only when both are finished. If no separate reader can be started, do the design review first and yourself, and write "not independent" beside the score.
+**Two assessments that do not see each other.** One is the design review: a separate reader (a new subagent or another model) with the brief in [grader-brief.md](grader-brief.md), who has not seen the builder's notes, an earlier score or the checker's list. The other is the instruments: `instruments.mjs`, or `look.mjs` for one screen. Join them only when both are finished. If no separate reader can be started, do the design review first and yourself, and write "not independent" beside the score.
 
 1. Look at the real running screen, with sample or public data. A review made from code is not a review.
 2. Capture every size and theme the tool ships in. Number the pictures ("1 ... before") and use the numbers in findings and questions.
@@ -61,6 +61,7 @@ Landing pages, product pages, any page where the visitor is deciding.
 | The offer is understood | A stranger can say in one sentence what is sold and to whom, without scrolling | It takes a guess, or needs the next section |
 | One clear action | One main action, the one people came for, in working form where possible | Several equal buttons, or a link that only points at the action elsewhere |
 | Proof only this product has | The working thing, a real result or real work | Claims, adjectives, a row of figures with no source |
+| The headline is answered | Every question or promise in it is met by words or a control on the same first screen; quote both | It asks or promises, and the tool or picture under it does something else |
 | Made for this | The page would be wrong for a rival | Swap the name and it still fits: a headline, a sentence, two buttons, three cards |
 
 Moving the owner's statement lower and putting the visitor's situation first is a fix; making the statement shorter or larger is not.

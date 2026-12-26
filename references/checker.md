@@ -1,34 +1,31 @@
-# Running the Impeccable checker
+# Running the instruments
 
 Impeccable's checker reads a page or its source and lists known design defects: low contrast, tiny text, cut-off text, nested cards, uneven spacing, overlapping text, decorative glow and others. It gives evidence, not a verdict. A clean result does not mean a good screen, and it does not mean the screen passed Impeccable: that takes the critique in [critique.md](critique.md), done by a separate reader. Report a clean run as "the checker found nothing", with the version, the sizes and the time.
 
 **A result belongs to the look it was run on.** After any visual change, run it again before quoting it.
 
-This file is about the checker alone. The skill does not install Impeccable's own skill, its edit hook or its reports.
-
-## Set up once
-
-Tested with version 4.13.20 on Node 24. Install it in a scratch folder outside any project, with install scripts off:
+## Every program at once
 
 ```sh
-npm init -y
-npm i --ignore-scripts impeccable@4.13.20
+node scripts/instruments.mjs <site folder or http address> --out <new folder>
 ```
 
-Set these before every run so it does not send usage data or look for updates:
+It serves the folder itself, runs these on every page and size side by side, and lists every finding once with the sizes it showed at: Impeccable's checker, its alignment and optical measures, Taste's page check (`look.mjs --full`) and copy check, and this skill's `look.mjs`. It says which did not run, tries those again alone, and exits 1 if any still did not. A folder means every `.html` in it; an address needs `--pages`. `--compare <earlier run>` takes that run's pages, sizes and themes, and lists what is gone, what is new, and what was NOT MEASURED AGAIN. Never read a finding as gone when the pages or sizes differ. The options are at the top of the file.
+
+- Nine pages at four sizes take about three minutes on 16 cores. Run it beside other work. Do not run two at once: a crowded computer makes Taste's large-type check miss things.
+- `REVIEW` lines from Taste are questions to answer on the picture, not faults. Its "fewer than eight sections" is about a whole new site: ask instead which of the visitor's questions is unanswered.
+- `focusOutOfSight` waits a second for a page that scrolls smoothly. What is still listed is worth opening.
+- `--literal tapestry,bespoke` lets through words that are the real material or trade. They are counted and shown as allowed.
+- Nothing is uploaded: usage data and update checks are switched off for every run, and the critique is never saved through Impeccable's `critique-storage`, which can send it to an account.
+
+## The checker alone
+
+`node scripts/sources.mjs` installs the pinned version outside every project, with install scripts off, and prints its folder as CHECKER. Before running it by hand, set `DO_NOT_TRACK=1 IMPECCABLE_NO_UPDATE_CHECK=1 IMPECCABLE_OFFLINE=1`.
+
+**With `look.mjs`.** It opens the page in its own hidden browser, so it covers every size and both themes. For an address or a file that is 1920x1080, 1080x1920, 390x844 and 360x640 (the last two as a phone with touch); for a desktop window (`--attach`), the first two:
 
 ```sh
-export DO_NOT_TRACK=1 IMPECCABLE_NO_UPDATE_CHECK=1 IMPECCABLE_OFFLINE=1
-```
-
-Keep the version pinned. Moving to a new one is a deliberate step: read its release notes, then run it on a page already checked and compare.
-
-## Run it
-
-**With `look.mjs` (use this first).** It opens the page in its own hidden browser, so it covers every size and both themes. For an address or a file that is 1920x1080, 1080x1920, 390x844 and 360x640 (the last two as a phone with touch); for a desktop window (`--attach`), the first two:
-
-```sh
-node scripts/look.mjs "<file or address>" --out <new folder> --open --checker <scratch folder>
+node scripts/look.mjs "<file or address>" --out <new folder> --open --checker <CHECKER folder>
 ```
 
 | Option | Does |
@@ -45,7 +42,7 @@ node scripts/look.mjs "<file or address>" --out <new folder> --open --checker <s
 
 It uses an empty browser profile, so a page behind a sign-in shows its sign-in. It cannot see inside a canvas or 3D map; judge those by eye. Theme follows the computer's light or dark setting; if the tool has its own theme switch, set it with `--do`.
 
-**The checker alone.** From the scratch folder:
+**By hand.** From the CHECKER folder:
 
 ```sh
 # one page, at each size the tool ships in

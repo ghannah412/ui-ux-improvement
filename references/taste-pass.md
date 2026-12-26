@@ -1,6 +1,8 @@
 # The Taste pass
 
-Taste Skill's rules, turned into a list to go through on the real screen. It is a named step: do it on the drawing, on the built screen, and again after any visual change. The independent reader gets this file too.
+Read Taste's originals first: `SKILL.md`, `references/copy-tells.md` and the copywriting skill ([sources.md](sources.md) has the paths). This page is the short list to tick off on the real screen, and says how Taste applies to screens people work in, which the originals hardly cover. Where they differ on a website, the original wins.
+
+It is a named step: do it on the drawing, on the built screen, and again after any visual change. The independent reader gets this file too.
 
 **How to do it.** Open the pictures, desktop and phone, and copy out every visible word. Go down the list. For each line write *holds*, *broken* with the place and the fix, or *n/a*. Broken lines become findings with a severity. "Taste rules considered" is not a result.
 

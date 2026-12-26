@@ -57,6 +57,7 @@ The test for a working screen: someone who uses tools like this one trusts it at
 - Keep the last good result readable during a refresh, with its time.
 - Show the effect before a commit. A change to one total updates every total that depends on it. Guard against a second fast click. After a failure keep what was typed.
 - Prefer undo to a confirmation when recovery is safe. When confirming, the button names the action and the object, never "Yes" or "OK".
+- A fact the screen adds for the person goes on its own line and in its own field beside the box, never inside a box they must fill in. Text placed there for them blocks sending or goes out stale.
 - Before the person has touched a form, a needed field is a quiet mark. Red is for a value the tool rejected, shown beside that field.
 - Give every way in a way out: cancel, back, Escape, clear filters, reset.
 - Frequent users get shortcuts, multi-select and batch actions that do not complicate the simple path.

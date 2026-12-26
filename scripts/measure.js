@@ -2,7 +2,7 @@
 // Run in the page (browser JavaScript tool, DevTools console, Playwright page.evaluate, or
 // Electron webContents.executeJavaScript). The value of the expression is the report.
 // Set window.__measureFloor first to use another text floor (default 13 px).
-// Not seen: text inside a canvas, iframes, webviews and shadow roots; overlapping panels.
+// Not seen: text inside a canvas, iframes, webviews and shadow roots; panels that lie over each other (controls that do are listed).
 (() => {
   const floor = Number(window.__measureFloor) || 13;
   const W = document.documentElement.clientWidth;
@@ -67,7 +67,9 @@
       range.selectNodeContents(el);
       const box = block(el);
       const over = Math.max(range.getBoundingClientRect().right - box.getBoundingClientRect().right, 0);
-      const holder = box.parentElement ? range.getBoundingClientRect().right - box.parentElement.getBoundingClientRect().right : 0;
+      let outer = box.parentElement;
+      while (outer && getComputedStyle(outer).display === 'contents') outer = outer.parentElement; // it has no box of its own to run past
+      const holder = outer ? range.getBoundingClientRect().right - outer.getBoundingClientRect().right : 0;
       const past = Math.round(Math.max(over, holder));
       if (past > 1 && !wide && !scrolls(cs.overflowX)) spill.push({ where: name(el), text: words(el), pastPx: past });
     }
@@ -84,6 +86,22 @@
     }
   }
 
+  // Two controls that lie partly over each other. Left out on purpose: one wholly inside the other (a clear button in a box),
+  // anything in a layer that floats or sticks, and anything inside a panel that scrolls.
+  const over = [];
+  const floats = (el) => { for (let p = el; p && p !== document.body; p = p.parentElement) if (['fixed', 'sticky'].includes(getComputedStyle(p).position)) return true; return false; };
+  const controls = [...document.body.querySelectorAll('a[href], button, [role="button"], input, select, textarea, summary')].map((el) => (shown(el) ? el : el.matches('input') && el.closest('label')) || null).filter((el, i, all) => el && shown(el) && all.indexOf(el) === i && !floats(el) && !inScroller(el));
+  const rects = controls.map((el) => [...el.getClientRects()].filter((r) => r.width > 1 && r.height > 1));
+  for (let i = 0; i < controls.length; i++) for (let j = i + 1; j < controls.length; j++) {
+    if (controls[i].contains(controls[j]) || controls[j].contains(controls[i])) continue;
+    const px = Math.max(0, ...rects[i].flatMap((a) => rects[j].map((b) => {
+      const x = Math.min(a.right, b.right) - Math.max(a.left, b.left), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      const inside = x >= Math.min(a.width, b.width) - 1 && y >= Math.min(a.height, b.height) - 1;
+      return inside ? 0 : Math.min(x, y);
+    })));
+    if (px > 3) over.push({ where: name(controls[i]) + ' and ' + name(controls[j]), text: words(controls[i]).slice(0, 28) + '" over "' + words(controls[j]).slice(0, 28), px: Math.round(px) });
+  }
+
   const list = (a) => ({ total: a.length, first: a.slice(0, CAP) });
   return {
     window: W + 'x' + H,
@@ -93,6 +111,7 @@
     cutText: list(cut.sort((a, b) => b.hiddenPx - a.hiddenPx)),
     textPastItsBox: list(spill.sort((a, b) => b.pastPx - a.pastPx)),
     controlsOffScreen: list(off),
+    controlsOverlapping: list(over.sort((a, b) => b.px - a.px)),
     controlsReachedByScrollingAPanel: scrollToReach,
     controlsReachedByScrollingThePage: below,
     pageHeightInScreens: Math.round((document.documentElement.scrollHeight / H) * 10) / 10,

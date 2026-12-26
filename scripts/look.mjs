@@ -117,7 +117,7 @@ const FOCUS = `(() => { const e = document.activeElement; if (!e || e === docume
   const c = getComputedStyle(e), r = e.getBoundingClientRect();
   const ring = (c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0) || c.boxShadow !== 'none';
   const drawn = e instanceof SVGElement;
-  return { drawn, what: e.tagName.toLowerCase() + ' ' + ((e.labels && e.labels[0] && e.labels[0].textContent) || e.getAttribute('aria-label') || e.textContent || e.name || e.id || '').trim().replace(/\\s+/g, ' ').slice(0, 40),
+  return { drawn, what: e.tagName.toLowerCase() + ' ' + ((e.labels && e.labels[0] && e.labels[0].textContent) || e.getAttribute('aria-label') || e.textContent.trim() || (e.querySelector('img[alt]') || {}).alt || e.name || e.id || '').trim().replace(/\\s+/g, ' ').slice(0, 40),
     ring, seen: r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight, x: Math.round(r.left), y: Math.round(r.top + scrollY) }; })()`;
 
 function runChecker(port, title) {
@@ -127,10 +127,10 @@ function runChecker(port, title) {
   const file = path.join(path.dirname(bin), typeof meta.bin === 'string' ? meta.bin : Object.values(meta.bin)[0]);
   const a = [file, 'detect', '--cdp', String(port), '--json', '--no-config'];
   if (title) a.push('--target', title);
-  return new Promise((ok) => execFile(process.execPath, a, { cwd: checkerDir, timeout: 60000, maxBuffer: 5e7,
+  return new Promise((ok) => execFile(process.execPath, a, { cwd: checkerDir, timeout: 150000, maxBuffer: 5e7,
     env: { ...env, DO_NOT_TRACK: '1', IMPECCABLE_NO_UPDATE_CHECK: '1', IMPECCABLE_OFFLINE: '1' } }, (err, stdout, stderr) => {
     try { const j = JSON.parse(stdout); ok({ ran: true, findings: Array.isArray(j) ? j : j.findings || [] }); }
-    catch { ok({ ran: false, why: (stderr || String(err)).trim().split('\n')[0] }); }
+    catch { ok({ ran: false, why: err?.killed ? 'it took longer than 150 seconds and was stopped' : (stderr || String(err)).trim().split('\n')[0] }); }
   }));
 }
 
@@ -161,7 +161,9 @@ async function visit(mine, at) {
       const before = opt('do'); if (before) { await b.run(before); await wait(400); }
       }
       if (at === 0 && !report.controls.length) report.controls = await b.run(CONTROLS);
+      const folds = await b.run("document.querySelectorAll('details').length");
       for (const step of steps) {
+        if (step !== 'as opened' && !folds) { report.noFolds = true; continue; } // it would be the same view twice
         if (step !== 'as opened') { await b.run(`document.querySelectorAll('details').forEach((d) => { d.open = true; }); 1`); await wait(200); }
         const name = `${++n}-${w}x${h}-${theme}${step === 'as opened' ? '' : '-open'}.png`;
         const shot = await b.send('Page.captureScreenshot', { format: 'png' });
@@ -188,7 +190,9 @@ async function visit(mine, at) {
       await b.run('document.activeElement && document.activeElement.blur(); getSelection().collapse(document.body, 0); 1');
       for (let i = 0; i < maxTabs; i++) {
         for (const type of ['keyDown', 'keyUp']) await b.send('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
-        const f = await b.run(FOCUS);
+        let f = await b.run(FOCUS);
+        // A page that scrolls smoothly brings the control into view a moment later.
+        for (let n = 0; f && !f.seen && n < 10; n++) { await wait(100); f = await b.run(FOCUS); }
         if (!f || (report.keyboard.length && f.what === report.keyboard[0].what && f.y === report.keyboard[0].y)) break;
         report.keyboard.push(f);
       }
@@ -222,7 +226,7 @@ for (const v of report.views) {
   if (v.letters < 20) lines.push(`    ALMOST BLANK (${v.letters} letters). It may still be loading, so nothing below counts as a pass. Wait longer with --do "new Promise((r) => setTimeout(r, 5000))".`);
   console.log(`${v.picture}  ${m.pageHeightInScreens} screens long · sideways scroll ${m.sidewaysScrollPx} px · cut-off text ${m.cutText.total} · text past its box ${m.textPastItsBox.total} · small text ${m.smallText.total} · controls off screen ${m.controlsOffScreen.total}`);
   if (m.pageHeightInScreens > 1.05) console.log(`    pictured: ${1 + v.more.length} of ${Math.ceil(m.pageHeightInScreens)} screens (--screens to see more)`);
-  for (const [k, l] of [['cut-off', m.cutText], ['past its box', m.textPastItsBox], ['small', m.smallText], ['off screen', m.controlsOffScreen]]) for (const x of l.first.slice(0, 3)) lines.push(`    ${k}: ${x.where} "${x.text}"`);
+  for (const [k, l] of [['cut-off', m.cutText], ['past its box', m.textPastItsBox], ['small', m.smallText], ['off screen', m.controlsOffScreen], ['overlapping', m.controlsOverlapping]]) for (const x of l.first.slice(0, 3)) lines.push(`    ${k}: ${x.where} "${x.text}"`);
   if (v.checker && !v.checker.ran) lines.push('    checker DID NOT RUN: ' + v.checker.why);
   if (v.checker?.ran) {
     const c = {}; for (const f of v.checker.findings) { const k = f.antipattern + (f.advisory ? ' (advisory)' : ''); (c[k] ||= []).push(f); }
@@ -233,6 +237,7 @@ for (const v of report.views) {
   if (lines.length) console.log(same ? '    same findings as ' + same : lines.join('\n'));
   if (!same) said.set(lines.join(), v.picture);
 }
+if (report.noFolds) console.log('\nNo folds on this page, so --open had nothing to open.');
 if (!checkerDir) console.log('\nThe checker was not asked for. Add --checker <folder>; see references/checker.md.');
 const drawn = report.keyboard.filter((f) => f.drawn && !f.ring), noRing = report.keyboard.filter((f) => !f.ring && !f.drawn), unseen = report.keyboard.filter((f) => !f.seen), noLabel = report.controls.filter((c) => !c.labeled);
 console.log(`\nKeyboard: ${report.keyboard.length} stops followed${report.keyboard.length === maxTabs ? ' (stopped at the limit)' : ''} · no visible focus mark on ${noRing.length}${drawn.length ? ` (and ${drawn.length} drawn shapes to check by eye)` : ''} · focus out of sight on ${unseen.length}`);

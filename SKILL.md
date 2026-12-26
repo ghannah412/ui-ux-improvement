@@ -1,21 +1,21 @@
 ---
 name: ui-ux-improvement
-description: UI/UX Improvement. Design, redesign, critique, score, simplify or polish any screen people use, including app windows, dashboards, forms, settings, results pages, charts, tables, map and network views, wording, empty and error states, first use, and websites. Combines Taste Skill, the Impeccable critique and checker, and ready-made /goal prompts. Use for any UI, UX, usability or look-and-feel request, such as "this screen is confusing", "make it look better", "nobody knows how to use this", "review this design" or "write me a /goal for this screen", and for landscape or upright monitor layouts. Skip for solver or data changes with no screen, and for PowerPoint decks.
+description: UI/UX Improvement. Design, redesign, critique, score, simplify or polish any screen people use, including app windows, dashboards, forms, settings, results pages, charts, tables, map and network views, wording, empty and error states, first use, and websites. Runs the full Impeccable and Taste skills from their original files, has a separate reader score the result, and records what each run taught so the next one is better. Use for any UI, UX, usability or look-and-feel request, such as "this screen is confusing", "make it look better", "nobody knows how to use this", "review this design" or "write me a /goal for this screen", and for landscape or upright monitor layouts. Skip for solver or data changes with no screen, and for PowerPoint decks.
 ---
 
 # UI/UX Improvement
 
 Make the screen easier to use, take it to the highest score an independent reader will give, prove it with pictures, and leave everything else alone.
 
-Three sources, joined and rewritten: Taste Skill (direction, restraint, wording), Impeccable (the design critique, scoring, states, and separately its checker) and Claude Code's `/goal` (keep going until it is proven done). See NOTICE.md.
+This skill runs two others in full, **from their original files**: Impeccable (the critique, its playbooks, its checker and measures) and Taste Skill (direction, copy, its page and copy checks). `scripts/sources.mjs` fetches both whole, at a pinned commit. The files in `references/` say how to combine them and what to do for screens people work in; they are not a substitute for the originals. [references/sources.md](references/sources.md) says which original to read at which step and which of their instructions do not apply here. See NOTICE.md.
 
-**Four things run on every review and after every round of changes. None stands in for another.**
+**These run on every review and after every round of changes. None stands in for another.**
 
 | Part | What it is | Where |
 |---|---|---|
-| Checker | Impeccable's program that lists known defects. It does not judge the design | [references/checker.md](references/checker.md) |
-| Impeccable critique | A design review by a separate reader who has not seen the builder's notes | [references/critique.md](references/critique.md) |
-| Taste pass | Taste Skill's design rules and copy tells, gone through line by line | [references/taste-pass.md](references/taste-pass.md) |
+| Instruments | Every program of both skills, on every page and size: Impeccable's checker, alignment and optical measures, Taste's page check and copy check, and this skill's pictures. They do not judge the design | `scripts/instruments.mjs`, [references/checker.md](references/checker.md) |
+| Impeccable critique | Its own Assessment A, by a separate reader who works from its original critique and rubric and has not seen the builder's notes or the instruments | [references/sources.md](references/sources.md), [references/critique.md](references/critique.md) |
+| Taste pass | Taste's own `SKILL.md`, copywriting skill and copy tells, gone through line by line on the real screen | [references/sources.md](references/sources.md), [references/taste-pass.md](references/taste-pass.md) |
 | Independent grade | The score that gets reported, from the same kind of separate reader | [references/grader-brief.md](references/grader-brief.md) |
 
 ## Read what the job needs
@@ -26,7 +26,8 @@ Three sources, joined and rewritten: Taste Skill (direction, restraint, wording)
 | Every review and every change: score, "what is wrong with this" | [references/critique.md](references/critique.md), [references/taste-pass.md](references/taste-pass.md) and [references/grader-brief.md](references/grader-brief.md) |
 | New screen, redesign, website, or any major change | [references/directions.md](references/directions.md) |
 | A screen with study inputs, results, runs, comparisons or networks, for a change or a review | [references/engineering-screens.md](references/engineering-screens.md) |
-| Running the checker | [references/checker.md](references/checker.md) |
+| Any use of the original Impeccable or Taste files, or moving to a newer version of them | [references/sources.md](references/sources.md) |
+| Running the instruments | [references/checker.md](references/checker.md) |
 | "Write me a /goal", or work that will take many turns | [references/goal-prompts.md](references/goal-prompts.md) |
 
 When rules disagree, this order wins: the person's request, the tool's own `CLAUDE.md` and `DECISIONS.md`, `house/`, this skill, then the checker.
@@ -46,29 +47,39 @@ Every plan or task list made from this skill names these, each as its own line:
 
 - the Impeccable critique by a separate reader, **before any change**, and again after every round
 - the Taste pass, before and after every round
-- the checker, before and after every round
+- the instruments, before and after every round
+- the original Impeccable playbook read before each kind of fix, and its `craft-floor.md` before any edit
 - the independent grade by a new reader every round
 - the stop: top mark on every scored question, or only the owner can lift what is left
 - the limit: 40 turns, or 50 for a redesign, unless the person set another. It is already set, so do not ask for one
 
+0. **Open the loop.** Run these two together, and read what they print: past lessons, faults that came back, and whether either source has moved on. If another live session works on the same product or on this skill, agree first who edits which files.
+   `node scripts/loop.mjs start --skill ui-ux-improvement --on "<what>"` and `node scripts/sources.mjs --check`
 1. **Understand.** Look at the screen and read the records, then write the brief. Ask only what is truly the owner's to decide. See the next section.
 2. **Look.** Open the real screen and do the task. Take numbered pictures at every size it ships in. For anything a browser can open, one command does this, in both themes (a desktop window is shown in its current theme), at desktop and phone sizes, with the measurements and the keyboard path:
-   `node scripts/look.mjs <file or address> --out <new folder> --open`
+   `node scripts/instruments.mjs <site folder or address> --out <new folder>` for a website: every page in the folder, every size, both skills' programs. It takes about three minutes for nine pages, so run it beside other work, never page by page. While fixing one thing, `--only look --pages a.html` answers in seconds; the full run comes back before the next reader.
+   `node scripts/look.mjs <file or address> --out <new folder> --open` for one screen.
    For a desktop window (Electron, WebView2) started with `--remote-debugging-port=<port>`: `node scripts/look.mjs --attach <port> --out <new folder>`. Use a separate copy with its own data folder, never a window that is in the middle of work.
    Then open the pictures. The numbers do not say whether a screen is clear.
-3. **Score.** By eye first, then the Taste pass, then the `look.mjs` results and the checker. Start a separate reader for the Impeccable critique now, before any change, with the brief in grader-brief.md; the builder does not do this part. Give the score and findings from P0 to P3. Do the opening check in critique.md for this kind of screen before anything else.
+3. **Score.** By eye first, then the Taste pass, then the instruments' list. Start a separate reader for the Impeccable critique now, before any change, with the brief in grader-brief.md; the builder does not do this part. Give the reader a frozen copy on its own port, so building can go on. Give the score and findings from P0 to P3. Do the opening check in critique.md for this kind of screen before anything else.
 4. **Draw four designs, choose one, say why.** For every major change, before any product code: four designs that differ in organization, each as a picture with real labels, scored the same way. Then choose exactly one, give the reason, and carry on to build it without waiting. directions.md has the method. A small fix inside the present layout skips this step.
-5. **Build the chosen one, fixing in this order:**
+5. **Build the chosen one.** First read Impeccable's `craft-floor.md` and the playbook for each kind of fix (the table in sources.md), and Taste's `SKILL.md`. Then fix in this order:
    1. blocked tasks, lost work, misleading results
    2. missing states: empty, loading, failed, stale, disabled
    3. what leads, grouping and the number of steps
    4. wording
    5. spacing, type, color and finish
 
+   Before adding a class name, search the project for it. Take full-page pictures right after the first build: a clash shows there at once.
+
+   Anything that sticks to the screen (header, picture, buy bar) is switched on by a height in `em`, not `px`, so it lets go when the reader's text is large. Check that it hides neither the focused control nor the thing being changed.
+
    Remove before adding. Fix the cause once, in the shared part or token, not on each screen.
-6. **Prove.** Take the same pictures again (`--compare <the first folder>` lists every control that was lost or changed), repeat the task by keyboard, try the edge cases and run the tool's tests. Then run all four parts again on the new look: checker, Taste pass, Impeccable critique, independent grade. Where the tool has tests, add a check for each fix. A check written for a fix often finds that the fix is wrong.
+6. **Prove.** Take the same pictures again (`--compare <the first folder>` lists every control that was lost or changed), repeat the task by keyboard, try the edge cases and run the tool's tests. Then run every part again on the new look: instruments (with `--compare <the last run>`), Taste pass, Impeccable critique, independent grade. Where the tool has tests, add a check for each fix. A check written for a fix often finds that the fix is wrong. A passing check shows the fix does what was meant, not that it is better: look at the picture beside the old one too. When a finding asks for a bigger or closer view, keep the whole picture as the first view and make closer a choice. Check at 390, 360 and 320 wide that every control or label added this round overlaps nothing and is not cut off. On a phone, tap each choice and read whether what it changed is still on screen: measure it, a full-page picture does not show it. Press Send with a wrong value still in the box you are leaving, holding the mouse down a moment: a message that appears can move the button and lose the press. List everything the screen remembers (drafts, the last choice, values in the address, a kept file). For each: change it on another page, come back by link, by Back and by reload, and read what is shown and what is sent.
+   Then walk each of the visitor's tasks with a small script that fills in, breaks, reloads and sends (to a local copy that refuses posts), at every size it ships in, the smallest included. Where the screen makes a claim that can be measured ("drawn to scale", a total, a count), the script measures it. Keep it in the project and run it after every round.
 7. **Weakest view.** Find the worst state or size left and fix that before stopping.
 8. **Go round again.** For every question still below 4, list the findings that hold it down, fix them, and prove again. Handing a finding to the owner does not finish it. See "When to stop".
+9. **Close the loop.** Before the report. See "Every run improves this skill".
 
 Try an idea by injecting CSS into the running screen before building it. List what got worse beside what got better.
 
@@ -94,11 +105,13 @@ Stop when the independent reader gives every scored question a 4, or says for ea
 | What happens | What to do |
 |---|---|
 | A fact, claim, figure or brand choice only the owner has is missing | Leave it out, note which question it holds down, carry on with the rest |
-| The checker or `look.mjs` cannot run | Say so in the table of what ran, use the eye and `scripts/measure.js`, carry on |
+| An instrument cannot run | Say so in the table of what ran, use the eye and `scripts/measure.js`, carry on |
 | No separate reader can be started | Review it yourself, write "not independent" beside the score, carry on |
 | Two readers disagree on taste | The written brief decides; put it in the next reader's settled choices |
 | A fix would change a calculated value or an owner's claim | Do not make that fix; find another, carry on |
 | Several rounds have gone by, or the score stood still | Start the next round, up to the limit |
+
+Strict readers often level off near 32 of 40, with a new list of small faults each time. That is expected. The rule was put to the owner after two such runs, and it stays: keep fixing until the limit, then report the levelled score as it is.
 
 **The limit.** 40 turns, or 50 for a redesign, the same as the `/goal` templates, unless the person set another. Reaching it is not finishing: say "stopped at the limit", with each round's score, what is left and why.
 
@@ -115,18 +128,37 @@ If a question is held down only by something that cannot be tried on this comput
 - If a reader contradicts an earlier one on a matter of taste, the written brief decides. Say so in the next reader's settled choices instead of swinging back and forth.
 - After each round, run every earlier check again before the next review: a fix can break the thing beside it.
 
+## Every run improves this skill
+
+A run is not finished until what it taught is in the skill. Compare what this skill told you to do with what the work needed, and list:
+
+- each fault the separate reader found that the builder's own passes and the instruments had missed
+- each step that failed, was slow, was skipped, or had to be worked out because the text did not say
+- each correction from the person
+
+For each one, name the step that should have caught it and change that step, then record it with `scripts/loop.mjs lesson`. It is refused unless the changed file really holds the new words. The strongest fix that fits comes first: a check in a script, then a required line in a brief or a plan, then advice. **A lesson that comes back** (`loop.mjs again`) was only advice: make it a check.
+
+- One lesson, one change, as short as it can be. Merge it into the line it belongs to. Take out what it replaces, so the skill does not only grow.
+- Do not teach the skill one project's taste. That goes in the project's own records or in `house/`.
+- This text may be public: no names of people, customers or projects in it. The run records stay on this computer.
+- Where the skill's files cannot be changed (a plugin, or another session is changing them), record it as a note. Every later start shows it.
+- Never make a step weaker to get a run closed. After changing a script, run it.
+
+Close with `loop.mjs end`, with the first and last score and the number of rounds. It refuses a run that taught nothing unless you say what was checked. The commands are at the top of the file. It works for any skill: `--skill <name>`.
+
 ## What may be said to have run
 
-- "Ran Impeccable" or "passed Impeccable" means the full critique, by a separate reader, on the look as it is now. A clean checker result is "the checker found nothing", never "passed Impeccable".
-- "Ran Taste" means the Taste pass was gone through line by line on the look as it is now.
-- Any change to layout, color, type, wording or pictures makes all four parts out of date. Run them again before quoting a score or a result. An old result may be shown only as history, with its date.
+- "Ran Impeccable" or "passed Impeccable" means its full critique, by a separate reader **working from its original files**, on the look as it is now, with its instruments run beside it. A clean checker result is "the checker found nothing", never "passed Impeccable".
+- "Ran Taste" means its original rules were gone through line by line and its two checks were run, on the look as it is now.
+- If the originals could not be fetched, the summaries in `references/` may be used, and every score then carries "DEGRADED: from summaries, not the original skills".
+- Any change to layout, color, type, wording or pictures makes every part out of date. Run them again before quoting a score or a result. An old result may be shown only as history, with its date.
 - Every report carries this table. "Did not run" is an honest entry; a missing row is not.
 
 | Part | Ran on (build, commit or time) | After the last visual change? | Result |
 |---|---|---|---|
-| Checker (version, sizes) | | | |
-| Impeccable critique (who) | | | |
-| Taste pass | | | |
+| Instruments (commits, pages, sizes, which did not run) | | | |
+| Impeccable critique (who, from the originals?) | | | |
+| Taste pass (from the originals?) | | | |
 | Independent grade (who) | | | |
 
 ## Limits
@@ -138,7 +170,7 @@ If a question is held down only by something that cannot be tried on this comput
 
 ## Report
 
-Start with the brief in one or two lines, what in it was assumed, and whether the result meets it. Include the table of what ran.
+Start with the brief in one or two lines, what in it was assumed, and whether the result meets it. Include the table of what ran, and in one line what this run changed in the skill.
 
 **Review only:** use the report in critique.md, with one set of pictures and the independent reader's score.
 
