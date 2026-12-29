@@ -60,7 +60,7 @@ Landing pages, product pages, any page where the visitor is deciding.
 | The visitor's own situation comes first | The first thing read is something the visitor recognizes from their own day, or a thing they can start on about themselves | It opens on a statement about the owner: who they are, what they believe, how good they are |
 | The offer is understood | A stranger can say in one sentence what is sold and to whom, without scrolling | It takes a guess, or needs the next section |
 | One clear action | One main action, the one people came for, in working form where possible | Several equal buttons, or a link that only points at the action elsewhere |
-| Proof only this product has | The working thing, a real result or real work | Claims, adjectives, a row of figures with no source |
+| Proof only this product has | The working thing, a real result or real work, readable at the size it is shown on the smallest phone (a thumbnail with text nobody can read is decoration) | Claims, adjectives, a row of figures with no source, a sample figure not marked as one |
 | The headline is answered | Every question or promise in it is met by words or a control on the same first screen; quote both | It asks or promises, and the tool or picture under it does something else |
 | Made for this | The page would be wrong for a rival | Swap the name and it still fits: a headline, a sentence, two buttons, three cards |
 

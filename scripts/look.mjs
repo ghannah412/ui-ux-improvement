@@ -102,6 +102,8 @@ async function connect(port, title = '') {
 }
 
 // Every control with what it holds. Moving a control must not change this list.
+// A picture is blank until it is decoded, and a blank one in a screenshot reads as a fault of the screen.
+const DECODED = "Promise.race([new Promise((r) => setTimeout(r, 2500)), Promise.all([...document.images].filter((i) => { const b = i.getBoundingClientRect(); return b.width && b.bottom > 0 && b.top < innerHeight; }).map((i) => i.decode().catch(() => {})))]).then(() => 1)";
 const CONTROLS = `[...document.querySelectorAll('input,select,textarea,button,a[href],[role=button],[role=tab],[role=menuitem]')].map((e) => {
   const words = (e.labels && e.labels[0] ? e.labels[0].innerText || e.labels[0].textContent : '') || e.getAttribute('aria-label') || e.textContent || e.title || '';
   const label = words.trim().replace(/\\s+/g, ' ').slice(0, 60);
@@ -186,6 +188,7 @@ async function visit(mine, at) {
         if (step !== 'as opened' && !folds) { report.noFolds = true; continue; } // it would be the same view twice
         if (step !== 'as opened') { await b.run(`document.querySelectorAll('details').forEach((d) => { d.open = true; }); 1`); await wait(200); }
         const name = `${++n}-${w}x${h}-${theme}${step === 'as opened' ? '' : '-open'}.png`;
+        await b.run(DECODED);
         const shot = await b.send('Page.captureScreenshot', { format: 'png' });
         writeFileSync(path.join(out, name), Buffer.from(shot.data, 'base64'));
         const m = await b.run(`window.__measureFloor = ${Number(opt('floor', 13))}; ${measure}`);
@@ -195,7 +198,7 @@ async function visit(mine, at) {
         const more = Math.min(Number(opt('screens', 3)), Math.ceil(m.pageHeightInScreens - 0.05));
         view.more = [];
         for (let k = 1; k < more; k++) {
-          await b.run(`(() => { const e = ${MAIN}; e.scrollTop = ${k} * e.clientHeight * 0.95; })(); 1`); await wait(200);
+          await b.run(`(() => { const e = ${MAIN}; e.scrollTop = ${k} * e.clientHeight * 0.95; })(); 1`); await wait(200); await b.run(DECODED);
           const down = name.replace('.png', `-down${k}.png`);
           writeFileSync(path.join(out, down), Buffer.from((await b.send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
           view.more.push(down);
