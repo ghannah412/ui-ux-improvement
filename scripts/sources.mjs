@@ -1,8 +1,8 @@
-// Fetches the two real skills this one runs, Impeccable and Taste Skill, whole and unchanged, at the commits
+// Fetches the real skills this one runs, Impeccable, Taste Skill and Humanizer, whole and unchanged, at the commits
 // pinned in sources.json, into a cache outside every skills folder (so neither installs itself or its hooks).
 //
 //   node sources.mjs           fetch what is missing, then print where each one is
-//   node sources.mjs --check   also say whether either project has moved on since the pinned commit
+//   node sources.mjs --check   also say whether any of them has moved on since the pinned commit
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -42,14 +42,14 @@ async function fetchChecker(version) {
 }
 
 export async function sources() {
-  const [impeccable, taste, checker] = await Promise.all([fetchRepo('impeccable', pins.impeccable), fetchRepo('taste', pins.taste), fetchChecker(pins.impeccable.npm)]);
-  return { impeccable, taste: path.join(taste, 'taste-skill'), tasteCopy: path.join(taste, 'taste-copywriting'), checker, pins };
+  const [impeccable, taste, humanizer, checker] = await Promise.all([fetchRepo('impeccable', pins.impeccable), fetchRepo('taste', pins.taste), fetchRepo('humanizer', pins.humanizer), fetchChecker(pins.impeccable.npm)]);
+  return { impeccable, taste: path.join(taste, 'taste-skill'), tasteCopy: path.join(taste, 'taste-copywriting'), humanizer, checker, pins };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [got, heads] = await Promise.all([sources(), process.argv.includes('--check')
-    ? Promise.all(['impeccable', 'taste'].map(async (n) => [n, await run('git', ['ls-remote', pins[n].repo, 'HEAD']).then((s) => s.split(/\s/)[0], (e) => 'could not ask: ' + e.message)])) : []]);
+    ? Promise.all(['impeccable', 'taste', 'humanizer'].map(async (n) => [n, await run('git', ['ls-remote', pins[n].repo, 'HEAD']).then((s) => s.split(/\s/)[0], (e) => 'could not ask: ' + e.message)])) : []]);
   const slash = (p) => p.replaceAll('\\', '/');
-  console.log(`IMPECCABLE ${slash(got.impeccable)}\nTASTE      ${slash(got.taste)}\nTASTE COPY ${slash(got.tasteCopy)}\nCHECKER    ${slash(got.checker)}`);
+  console.log(`IMPECCABLE ${slash(got.impeccable)}\nTASTE      ${slash(got.taste)}\nTASTE COPY ${slash(got.tasteCopy)}\nHUMANIZER  ${slash(got.humanizer)}\nCHECKER    ${slash(got.checker)}`);
   for (const [n, head] of heads) console.log(head === pins[n].commit ? `${n}: pinned commit is the newest` : `${n}: pinned ${pins[n].commit.slice(0, 8)} (${pins[n].date}), newest ${head.slice(0, 60)}. See "Moving to a newer version" in references/sources.md`);
 }

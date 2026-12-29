@@ -8,6 +8,7 @@
 | What may be said to have run, re-run after a visual change | `SKILL.md`, `references/checker.md` | `## What may be said to have run`, `belongs to the look` |
 | Opening check for work, reading and persuade screens, swap test | `references/critique.md`, `references/directions.md` | `## The opening check, for every kind of screen`, `Open on the visitor` |
 | Taste rules and copy tells | `references/taste-pass.md` | headings |
+| Every word reads as if a person wrote it (Humanizer) | `references/sources.md`, `SKILL.md` | `## The Humanizer pass`, `Humanizer pass` |
 | What the separate reader is given | `references/grader-brief.md` | `## The brief to paste` |
 | Score out of 40, severities P0 to P3 | `references/critique.md` | `## The ten questions`, `## Findings` |
 | Keep going until every question is 4 or only the owner can lift it, a new reader each round | `SKILL.md` step 8 and `## When to stop`, last line of `references/critique.md` | `Go round again`, `These are not stops`, `The limit.`, `Each round, a new reader`, `The target is every scored question` |
@@ -18,6 +19,6 @@
 | Text size, cut-off text, sideways scroll, controls off screen or over each other | `scripts/measure.js` | `smallText`, `cutText`, `controlsOffScreen`, `controlsOverlapping` |
 | Outside checker (Impeccable), desktop windows | `references/checker.md` | `--checker`, `Desktop apps` |
 | A team's own decisions | `house/` | `your-team.md` |
-| The original Impeccable and Taste files, which to read when, what does not apply | `references/sources.md`, `sources.json`, `scripts/sources.mjs` | `fetchRepo`, `fetchChecker`, `--check` |
-| Every program of both skills at once | `scripts/instruments.mjs`, `scripts/serve.mjs` | `jobs.push`, `kitOnly`, `weight`, `--compare` |
+| The original Impeccable, Taste and Humanizer files, which to read when, what does not apply | `references/sources.md`, `sources.json`, `scripts/sources.mjs` | `fetchRepo`, `fetchChecker`, `--check` |
+| Every program of Impeccable and Taste at once | `scripts/instruments.mjs`, `scripts/serve.mjs` | `jobs.push`, `kitOnly`, `weight`, `--compare` |
 | Each run improves the skill, for any skill | `SKILL.md`, `## Every run improves this skill`; `scripts/loop.mjs` | `briefing`, `holds`, `runNow` |

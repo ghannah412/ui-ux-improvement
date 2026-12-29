@@ -1,21 +1,22 @@
 ---
 name: ui-ux-improvement
-description: UI/UX Improvement. Design, redesign, critique, score, simplify or polish any screen people use, including app windows, dashboards, forms, settings, results pages, charts, tables, map and network views, wording, empty and error states, first use, and websites. Runs the full Impeccable and Taste skills from their original files, has a separate reader score the result, and records what each run taught so the next one is better. Use for any UI, UX, usability or look-and-feel request, such as "this screen is confusing", "make it look better", "nobody knows how to use this", "review this design" or "write me a /goal for this screen", and for landscape or upright monitor layouts. Skip for solver or data changes with no screen, and for PowerPoint decks.
+description: UI/UX Improvement. Design, redesign, critique, score, simplify or polish any screen people use, including app windows, dashboards, forms, settings, results pages, charts, tables, map and network views, wording, empty and error states, first use, and websites. Runs the full Impeccable, Taste and Humanizer skills from their original files, has a separate reader score the result, and records what each run taught so the next one is better. Use for any UI, UX, usability or look-and-feel request, such as "this screen is confusing", "make it look better", "nobody knows how to use this", "review this design" or "write me a /goal for this screen", and for landscape or upright monitor layouts. Skip for solver or data changes with no screen, and for PowerPoint decks.
 ---
 
 # UI/UX Improvement
 
 Make the screen easier to use, take it to the highest score an independent reader will give, prove it with pictures, and leave everything else alone.
 
-This skill runs two others in full, **from their original files**: Impeccable (the critique, its playbooks, its checker and measures) and Taste Skill (direction, copy, its page and copy checks). `scripts/sources.mjs` fetches both whole, at a pinned commit. The files in `references/` say how to combine them and what to do for screens people work in; they are not a substitute for the originals. [references/sources.md](references/sources.md) says which original to read at which step and which of their instructions do not apply here. See NOTICE.md.
+This skill runs three others in full, **from their original files**: Impeccable (the critique, its playbooks, its checker and measures), Taste Skill (direction, copy, its page and copy checks) and Humanizer (every word on the screen reads as if a person wrote it). `scripts/sources.mjs` fetches them whole, at a pinned commit. The files in `references/` say how to combine them and what to do for screens people work in; they are not a substitute for the originals. [references/sources.md](references/sources.md) says which original to read at which step and which of their instructions do not apply here. See NOTICE.md.
 
 **These run on every review and after every round of changes. None stands in for another.**
 
 | Part | What it is | Where |
 |---|---|---|
-| Instruments | Every program of both skills, on every page and size: Impeccable's checker, alignment and optical measures, Taste's page check and copy check, and this skill's pictures. They do not judge the design | `scripts/instruments.mjs`, [references/checker.md](references/checker.md) |
+| Instruments | Every program of Impeccable and Taste, on every page and size: Impeccable's checker, alignment and optical measures, Taste's page check and copy check, and this skill's pictures. They do not judge the design | `scripts/instruments.mjs`, [references/checker.md](references/checker.md) |
 | Impeccable critique | Its own Assessment A, by a separate reader who works from its original critique and rubric and has not seen the builder's notes or the instruments | [references/sources.md](references/sources.md), [references/critique.md](references/critique.md) |
 | Taste pass | Taste's own `SKILL.md`, copywriting skill and copy tells, gone through line by line on the real screen | [references/sources.md](references/sources.md), [references/taste-pass.md](references/taste-pass.md) |
+| Humanizer pass | Humanizer's own `SKILL.md`, applied to every word the screen can show, hidden states included | [references/sources.md](references/sources.md), "The Humanizer pass" |
 | Independent grade | The score that gets reported, from the same kind of separate reader | [references/grader-brief.md](references/grader-brief.md) |
 
 ## Read what the job needs
@@ -26,7 +27,7 @@ This skill runs two others in full, **from their original files**: Impeccable (t
 | Every review and every change: score, "what is wrong with this" | [references/critique.md](references/critique.md), [references/taste-pass.md](references/taste-pass.md) and [references/grader-brief.md](references/grader-brief.md) |
 | New screen, redesign, website, or any major change | [references/directions.md](references/directions.md) |
 | A screen with study inputs, results, runs, comparisons or networks, for a change or a review | [references/engineering-screens.md](references/engineering-screens.md) |
-| Any use of the original Impeccable or Taste files, or moving to a newer version of them | [references/sources.md](references/sources.md) |
+| Any use of the original Impeccable, Taste or Humanizer files, or moving to a newer version of them | [references/sources.md](references/sources.md) |
 | Running the instruments | [references/checker.md](references/checker.md) |
 | "Write me a /goal", or work that will take many turns | [references/goal-prompts.md](references/goal-prompts.md) |
 
@@ -47,27 +48,28 @@ Every plan or task list made from this skill names these, each as its own line:
 
 - the Impeccable critique by a separate reader, **before any change**, and again after every round
 - the Taste pass, before and after every round
+- the Humanizer pass, after the wording is written or changed, every round
 - the instruments, before and after every round
 - the original Impeccable playbook read before each kind of fix, and its `craft-floor.md` before any edit
 - the independent grade by a new reader every round
 - the stop: top mark on every scored question, or only the owner can lift what is left
 - the limit: 40 turns, or 50 for a redesign, unless the person set another. It is already set, so do not ask for one
 
-0. **Open the loop.** Run these two together, and read what they print: past lessons, faults that came back, and whether either source has moved on. If another live session works on the same product or on this skill, agree first who edits which files.
+0. **Open the loop.** Run these two together, and read what they print: past lessons, faults that came back, and whether any source has moved on. If another live session works on the same product or on this skill, agree first who edits which files.
    `node scripts/loop.mjs start --skill ui-ux-improvement --on "<what>"` and `node scripts/sources.mjs --check`
 1. **Understand.** Look at the screen and read the records, then write the brief. Ask only what is truly the owner's to decide. See the next section.
-2. **Look.** Open the real screen and do the task. Take numbered pictures at every size it ships in. For anything a browser can open, one command does this, in both themes (a desktop window is shown in its current theme), at desktop and phone sizes, with the measurements and the keyboard path:
-   `node scripts/instruments.mjs <site folder or address> --out <new folder>` for a website: every page in the folder, every size, both skills' programs. It takes about three minutes for nine pages, so run it beside other work, never page by page. While fixing one thing, `--only look --pages a.html` answers in seconds; the full run comes back before the next reader.
+2. **Look.** Open the real screen and do the task. Take numbered pictures at every size it ships in, and for a website at browser-window sizes too (1920x940, 1366x650), which are shorter than the screen. For anything a browser can open, one command does this, in both themes (a desktop window is shown in its current theme), at desktop and phone sizes, with the measurements and the keyboard path:
+   `node scripts/instruments.mjs <site folder or address> --out <new folder>` for a website: every page in the folder, every size, every program of Impeccable and Taste. It takes about three minutes for nine pages, so run it beside other work, never page by page. While fixing one thing, `--only look --pages a.html` answers in seconds; the full run comes back before the next reader.
    `node scripts/look.mjs <file or address> --out <new folder> --open` for one screen.
    For a desktop window (Electron, WebView2) started with `--remote-debugging-port=<port>`: `node scripts/look.mjs --attach <port> --out <new folder>`. Use a separate copy with its own data folder, never a window that is in the middle of work.
    Then open the pictures. The numbers do not say whether a screen is clear.
 3. **Score.** By eye first, then the Taste pass, then the instruments' list. Start a separate reader for the Impeccable critique now, before any change, with the brief in grader-brief.md; the builder does not do this part. Give the reader a frozen copy on its own port, so building can go on. Give the score and findings from P0 to P3. Do the opening check in critique.md for this kind of screen before anything else.
 4. **Draw four designs, choose one, say why.** For every major change, before any product code: four designs that differ in organization, each as a picture with real labels, scored the same way. Then choose exactly one, give the reason, and carry on to build it without waiting. directions.md has the method. A small fix inside the present layout skips this step.
-5. **Build the chosen one.** First read Impeccable's `craft-floor.md` and the playbook for each kind of fix (the table in sources.md), and Taste's `SKILL.md`. Then fix in this order:
+5. **Build the chosen one.** First read Impeccable's `craft-floor.md` and the playbook for each kind of fix (the table in sources.md), and Taste's `SKILL.md`; before writing any wording, Humanizer's `SKILL.md`. Then fix in this order:
    1. blocked tasks, lost work, misleading results
    2. missing states: empty, loading, failed, stale, disabled
    3. what leads, grouping and the number of steps
-   4. wording
+   4. wording, ending with the Humanizer pass
    5. spacing, type, color and finish
 
    Before adding a class name, search the project for it. Take full-page pictures right after the first build: a clash shows there at once.
@@ -75,8 +77,8 @@ Every plan or task list made from this skill names these, each as its own line:
    Anything that sticks to the screen (header, picture, buy bar) is switched on by a height in `em`, not `px`, so it lets go when the reader's text is large. Check that it hides neither the focused control nor the thing being changed.
 
    Remove before adding. Fix the cause once, in the shared part or token, not on each screen.
-6. **Prove.** Take the same pictures again (`--compare <the first folder>` lists every control that was lost or changed), repeat the task by keyboard, try the edge cases and run the tool's tests. Then run every part again on the new look: instruments (with `--compare <the last run>`), Taste pass, Impeccable critique, independent grade. Where the tool has tests, add a check for each fix. A check written for a fix often finds that the fix is wrong. A passing check shows the fix does what was meant, not that it is better: look at the picture beside the old one too. When a finding asks for a bigger or closer view, keep the whole picture as the first view and make closer a choice. Check at 390, 360 and 320 wide that every control or label added this round overlaps nothing and is not cut off. On a phone, tap each choice and read whether what it changed is still on screen: measure it, a full-page picture does not show it. Press Send with a wrong value still in the box you are leaving, holding the mouse down a moment: a message that appears can move the button and lose the press. List everything the screen remembers (drafts, the last choice, values in the address, a kept file). For each: change it on another page, come back by link, by Back and by reload, and read what is shown and what is sent.
-   Then walk each of the visitor's tasks with a small script that fills in, breaks, reloads and sends (to a local copy that refuses posts), at every size it ships in, the smallest included. Where the screen makes a claim that can be measured ("drawn to scale", a total, a count), the script measures it. Keep it in the project and run it after every round.
+6. **Prove.** Take the same pictures again (`--compare <the first folder>` lists every control that was lost or changed), repeat the task by keyboard, try the edge cases and run the tool's tests. Then run every part again on the new look: instruments (with `--compare <the last run>`), Taste pass, Humanizer pass, Impeccable critique, independent grade. Where the tool has tests, add a check for each fix. A check written for a fix often finds that the fix is wrong. A passing check shows the fix does what was meant, not that it is better: look at the picture beside the old one too. When a finding asks for a bigger or closer view, keep the whole picture as the first view and make closer a choice. Check at 390, 360 and 320 wide that every control or label added this round overlaps nothing and is not cut off. On a phone, tap each choice and read whether what it changed is still on screen: measure it, a full-page picture does not show it. Press Send with a wrong value still in the box you are leaving, holding the mouse down a moment: a message that appears can move the button and lose the press. List everything the screen remembers (drafts, the last choice, values in the address, a kept file). For each: change it on another page, come back by link, by Back and by reload, and read what is shown and what is sent.
+   Then walk each of the visitor's tasks with a small script that fills in, breaks, reloads and sends (to a local copy that refuses posts), at every size it ships in, the smallest included. Where the screen makes a claim that can be measured ("drawn to scale", a total, a count, a headline that says what a demo will show), the script measures it. Keep it in the project and run it after every round.
 7. **Weakest view.** Find the worst state or size left and fix that before stopping.
 8. **Go round again.** For every question still below 4, list the findings that hold it down, fix them, and prove again. Handing a finding to the owner does not finish it. See "When to stop".
 9. **Close the loop.** Before the report. See "Every run improves this skill".
@@ -150,6 +152,7 @@ Close with `loop.mjs end`, with the first and last score and the number of round
 
 - "Ran Impeccable" or "passed Impeccable" means its full critique, by a separate reader **working from its original files**, on the look as it is now, with its instruments run beside it. A clean checker result is "the checker found nothing", never "passed Impeccable".
 - "Ran Taste" means its original rules were gone through line by line and its two checks were run, on the look as it is now.
+- "Ran Humanizer" means its original file was read and every word the screen can show was gone through, on the look as it is now. There is no summary of it here: if it could not be fetched, it did not run.
 - If the originals could not be fetched, the summaries in `references/` may be used, and every score then carries "DEGRADED: from summaries, not the original skills".
 - Any change to layout, color, type, wording or pictures makes every part out of date. Run them again before quoting a score or a result. An old result may be shown only as history, with its date.
 - Every report carries this table. "Did not run" is an honest entry; a missing row is not.
@@ -159,6 +162,7 @@ Close with `loop.mjs end`, with the first and last score and the number of round
 | Instruments (commits, pages, sizes, which did not run) | | | |
 | Impeccable critique (who, from the originals?) | | | |
 | Taste pass (from the originals?) | | | |
+| Humanizer pass (which states were read) | | | |
 | Independent grade (who) | | | |
 
 ## Limits

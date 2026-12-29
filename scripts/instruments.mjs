@@ -1,4 +1,4 @@
-// Runs every instrument of both skills on every page and size at once, and says which ran:
+// Runs every instrument of Impeccable and Taste on every page and size at once, and says which ran:
 // Impeccable's checker and its alignment measures, Taste Skill's page check and copy check, and look.mjs.
 //
 //   node instruments.mjs <site folder or http address> --out <new folder>

@@ -2,10 +2,11 @@
 
 A skill for Claude that makes screens easier to use and proves it. It works on app windows, dashboards, forms, results pages and websites.
 
-It joins three things:
+It joins four things:
 
 - **Taste Skill,** in full, from its original files: how to choose a direction, what to leave out, plain wording, and its page and copy checks.
 - **Impeccable,** in full, from its original files: the design critique with a score out of 40 by a separate reader, its playbooks for each kind of fix, its checker and its alignment measures.
+- **Humanizer,** in full, from its original file: every word on the screen, error messages included, reads as if a person wrote it.
 - **/goal prompts:** ready to paste, so Claude keeps working until the improvement is shown.
 
 ## What it needs
@@ -13,7 +14,7 @@ It joins three things:
 - Claude Code, or another Claude app that loads skills from a folder.
 - Reviews and scores need nothing else.
 - Optional, for pictures and measurements (`scripts/look.mjs`): Node 22 or later and Chrome or Edge.
-- git and an internet connection the first time, to fetch the two original skills (about 120 MB, kept in `~/.cache/ui-ux-sources`). Neither is installed, and none of their hooks are switched on.
+- git and an internet connection the first time, to fetch the three original skills (about 120 MB, kept in `~/.cache/ui-ux-sources`). None is installed, and none of their hooks are switched on.
 
 ## Install
 
@@ -41,7 +42,7 @@ To update, run `git pull` in the folder you cloned into.
 | Folder | Contents |
 |---|---|
 | `references/` | Design rules, critique and scoring, Taste pass, the independent reader's brief, directions, engineering screens, checker, goal prompts |
-| `scripts/instruments.mjs` | Every program of both skills on every page and size at once, with what is new since the last run |
+| `scripts/instruments.mjs` | Every program of Impeccable and Taste on every page and size at once, with what is new since the last run |
 | `scripts/sources.mjs`, `sources.json` | Fetches the original skills at a pinned commit, and says when there is a newer one |
 | `scripts/loop.mjs` | What each run taught, for this or any other skill |
 | `scripts/serve.mjs` | Serves a site folder on this computer, with video seeking |
