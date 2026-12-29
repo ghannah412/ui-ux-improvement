@@ -135,7 +135,7 @@ For a page that persuades, use these instead:
 
 In both cases also walk it with the keyboard and at 200% zoom, for someone who cannot use a mouse or see small text.
 
-Then try to break it: the first tap on every control that starts already set, Back and then forward, a reload halfway, an empty result, one item, thousands of items, the longest real name, a negative value, a missing value, a failed run, a second fast click, going back halfway, keyboard only.
+Then try to break it: the first tap on every control that starts already set, Back and then forward, a reload halfway, a reload and Back after the skip link, an empty result, one item, thousands of items, the longest real name, a negative value, a missing value, a failed run, a second fast click, going back halfway, keyboard only.
 
 ## Findings
 

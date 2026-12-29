@@ -18,7 +18,7 @@
 //     --compare <folder>            compare the controls with an earlier --out folder
 //     --checker <folder>            folder where the impeccable package is installed
 import { spawn, execFile } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -56,6 +56,13 @@ function start() {
   const child = spawn(browser, ['--headless=new', '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1', '--user-data-dir=' + profile,
   '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-networking', '--disable-sync', 'about:blank'], { stdio: 'ignore' });
   return { profile, child };
+}
+
+// Chrome's helpers hold the profile for up to 15 seconds after it closes (Windows), so a small process of its own keeps trying
+// for a minute and this script need not wait. Removing it here failed two times in three and filled the disk.
+function clearLater(profile) {
+  const code = `const { rmSync } = require('fs'); let n = 0; const go = () => { try { rmSync(process.argv[1], { recursive: true, force: true }); } catch { if (++n < 60) setTimeout(go, 1000); } }; go();`;
+  spawn(process.execPath, ['-e', code, profile], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
 }
 
 async function portOf(profile) {
@@ -112,6 +119,19 @@ const INNER = `Math.max(1, ...[...document.querySelectorAll('*')].filter((e) => 
 const MAIN = `(([...document.querySelectorAll('*')].filter((e) => e.scrollHeight > e.clientHeight + 4 && e.clientWidth > innerWidth * 0.4 && e.clientHeight > innerHeight * 0.4 && /auto|scroll/.test(getComputedStyle(e).overflowY)).sort((a, z) => z.clientWidth * z.clientHeight - a.clientWidth * a.clientHeight)[0]) || document.scrollingElement)`;
 const KEEP = `window.__lookWas = [...document.querySelectorAll('*')].filter((e) => e.scrollTop || e.scrollLeft).map((e) => [e, e.scrollTop, e.scrollLeft]); 1`;
 const BACK = `document.querySelectorAll('*').forEach((e) => { if (e.scrollTop || e.scrollLeft) { e.scrollTop = 0; e.scrollLeft = 0; } }); (window.__lookWas || []).forEach(([e, t, l]) => { e.scrollTop = t; e.scrollLeft = l; }); delete window.__lookWas; 1`;
+
+// Every wording the page holds, for the Taste and Humanizer passes: capitals set by a style are left as they were typed,
+// and words not drawn at this size are kept, because a line that vanishes on a phone is a finding.
+const WORDS = `(() => { const lines = new Map(), add = (kind, text, shown) => { text = (text || '').replace(/\\s+/g, ' ').trim(); if (text) { const k = kind + text; lines.set(k, { kind, text, shown: shown || !!lines.get(k)?.shown }); } };
+  add('page title', document.title, true);
+  for (const m of document.querySelectorAll('meta[name=description],meta[property="og:title"],meta[property="og:description"],meta[property="og:image:alt"]')) add(m.getAttribute('name') || m.getAttribute('property'), m.content, true);
+  const blocks = new Map(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode());) { let e = n.parentElement; if (!e || e.closest('script,style,noscript,template')) continue;
+    while (e !== document.body && getComputedStyle(e).display === 'inline') e = e.parentElement;
+    blocks.set(e, (blocks.get(e) || '') + n.data); }
+  for (const [e, text] of blocks) add('', text, e.checkVisibility({ visibilityProperty: true }));
+  for (const e of document.querySelectorAll('[aria-label],[title],[placeholder],img[alt]')) for (const a of ['aria-label', 'title', 'placeholder', 'alt']) add(a, e.getAttribute(a), e.checkVisibility());
+  return [...lines.values()]; })()`;
 
 const FOCUS = `(() => { const e = document.activeElement; if (!e || e === document.body) return null;
   const c = getComputedStyle(e), r = e.getBoundingClientRect();
@@ -170,7 +190,7 @@ async function visit(mine, at) {
         writeFileSync(path.join(out, name), Buffer.from(shot.data, 'base64'));
         const m = await b.run(`window.__measureFloor = ${Number(opt('floor', 13))}; ${measure}`);
         m.pageHeightInScreens = Math.max(m.pageHeightInScreens, await b.run(INNER));
-        const view = { picture: name, size: w + 'x' + h, theme, step, measure: m, letters: await b.run("document.body.innerText.replace(/[^\\p{L}\\p{N}]/gu, '').length") };
+        const view = { picture: name, size: w + 'x' + h, theme, step, measure: m, letters: await b.run("document.body.innerText.replace(/[^\\p{L}\\p{N}]/gu, '').length"), words: await b.run(WORDS) };
         if (checkerDir) view.checker = await runChecker(b.port, await b.run('document.title'));
         const more = Math.min(Number(opt('screens', 3)), Math.ceil(m.pageHeightInScreens - 0.05));
         view.more = [];
@@ -207,8 +227,7 @@ async function visit(mine, at) {
     if (b) { try { await Promise.race([b.send('Browser.close'), wait(2000)]); } catch { /* already closed */ } b.close(); }
     await Promise.race([new Promise((r) => (child.exitCode !== null ? r() : child.on('exit', r))), wait(4000)]);
     if (child.exitCode === null) child.kill();
-    await wait(200);
-    try { rmSync(profile, { recursive: true, force: true, maxRetries: 25, retryDelay: 200 }); } catch { console.error('Left a temporary browser folder: ' + profile); }
+    clearLater(profile);
     }
   }
 }
@@ -218,8 +237,15 @@ if (failed) { console.error('Stopped: ' + failed.reason.message); process.exit(1
 report.views = visits.flatMap((v) => v.value);
 report.errors = [...new Set(report.errors)];
 
+const words = new Map();
+for (const v of report.views) {
+  for (const w of v.words) { const k = w.kind + w.text; if (!words.has(k)) words.set(k, { ...w, on: new Set() }); if (w.shown) words.get(k).on.add(v.size); }
+  delete v.words;
+}
+const everySize = new Set(report.views.map((v) => v.size)).size;
+writeFileSync(path.join(out, 'words.txt'), [...words.values()].map((w) => `${w.kind ? `[${w.kind}] ` : ''}${w.text}${!w.on.size ? '   (never drawn)' : w.on.size < everySize ? `   (only at ${[...w.on].join(', ')})` : ''}`).join('\n') + '\n', 'utf8');
 writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 1), 'utf8');
-console.log('Page: ' + url + '\nTaken: ' + report.taken + ' (out of date after any visual change)\nPictures and report.json: ' + path.resolve(out) + '\n');
+console.log('Page: ' + url + '\nTaken: ' + report.taken + ' (out of date after any visual change)\nPictures, words.txt (every word on the page) and report.json: ' + path.resolve(out) + '\n');
 const said = new Map();
 for (const v of report.views) {
   const m = v.measure, lines = [];

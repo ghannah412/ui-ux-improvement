@@ -27,7 +27,7 @@ Read the ones the findings call for, not all of them.
 
 Taste decides what the words should say. Humanizer then checks that they sound like a person. Read `HUMANIZER/SKILL.md` whole, then:
 
-1. Start from the list of visible words made in the Taste pass. Add what the pictures do not show: errors, empty and loading states, tooltips, confirmations, thank-you messages, emails the screen sends, page titles and picture descriptions. Take them from the code.
+1. Start from `words.txt`, which `look.mjs` writes beside the pictures: every word in the page, its title, share text and labels, and which sizes leave a line out. A line missing on a phone is a finding if the visitor needs it there. Add what is not in the page yet: errors, empty and loading states, confirmations, thank-you messages, emails the screen sends, the no-script text. Take them from the code.
 2. Go through its patterns on the text as a whole, not only line by line: the same move in several sections shows only then.
 3. Fix what is broken and write down each change, before and after, so the owner can reverse it.
 4. Compare with the text before: every number, unit, name, limit, condition and claim is still there and as strong as it was.
