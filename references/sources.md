@@ -38,7 +38,7 @@ Taste decides what the words should say. Humanizer then checks that they sound l
 |---|---|
 | Ask the user two to four questions; wait for an answer; let the user pick a direction | Only what is truly the owner's is asked ("Understand before you start" in SKILL.md). Otherwise the best answer is built and listed |
 | Run Assessment B in a second agent | `instruments.mjs` is Assessment B: a program that sees no opinion and gives none. The separate reader never sees its list |
-| Stop at a report | The run goes on until the score is at its top ("When to stop") |
+| Stop at a report | One round of fixes and a second review follow, then the person is asked ("After each review round") |
 | Save the critique with `critique-storage`, sign in, live overlay, hooks, `init` files | Not used. Reports stay in the project's own folder |
 | Taste's planning files, `style.mjs` draws, the finish gate, "at least eight sections" | For a new site built from its kit. On an existing site, take the question behind each: is something the visitor asks left unanswered? |
 | Humanizer: add a fact you know to be true | Only a fact from the brief or the project's records |

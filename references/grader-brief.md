@@ -53,7 +53,7 @@ Give back:
 
 ## Using what comes back
 
-- Its findings are the next round. Fix all of them, P3 included, while a question they hold down is below 4.
+- Put its score and its worst findings to the person before fixing anything ("After each review round" in SKILL.md). Fix what they agree to, and list the rest.
 - Check each finding on the screen before fixing. If one is wrong, keep the evidence and add the fact to the next reader's brief under "settled" or "how to measure". Do not argue the score up.
 - "Only the owner" is a claim to test: if a safe default can be built, build it.
-- The run is finished when a reader gives every scored question a 4, or marks every one below 4 "only the owner can lift this" and that holds up.
+- The person decides when the run is finished, not the score.

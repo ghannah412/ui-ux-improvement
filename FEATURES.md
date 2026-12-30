@@ -11,7 +11,7 @@
 | Every word reads as if a person wrote it (Humanizer) | `references/sources.md`, `SKILL.md` | `## The Humanizer pass`, `Humanizer pass` |
 | What the separate reader is given | `references/grader-brief.md` | `## The brief to paste` |
 | Score out of 40, severities P0 to P3 | `references/critique.md` | `## The ten questions`, `## Findings` |
-| Keep going until every question is 4 or only the owner can lift it, a new reader each round | `SKILL.md` step 8 and `## When to stop`, last line of `references/critique.md` | `Go round again`, `These are not stops`, `The limit.`, `Each round, a new reader`, `The target is every scored question` |
+| Check with the person after each review round; one round unless they ask for more; a new reader each round | `SKILL.md` step 8 and `## After each review round`, `references/goal-prompts.md`, last lines of `references/critique.md` and `references/grader-brief.md` | `Check with the person`, `These are not reasons to stop`, `Each round, a new reader`, `One round only` |
 | Design rules and directions | `references/principles.md`, `references/directions.md`, `references/engineering-screens.md` | headings |
 | Four designs, one chosen with a reason | `SKILL.md` step 4, `references/directions.md` | `Draw four designs`, `Choose one and give the reason` |
 | `/goal` prompts | `references/goal-prompts.md` | headings |

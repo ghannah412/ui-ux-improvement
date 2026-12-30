@@ -5,7 +5,7 @@ description: UI/UX Improvement. Design, redesign, critique, score, simplify or p
 
 # UI/UX Improvement
 
-Make the screen easier to use, take it to the highest score an independent reader will give, prove it with pictures, and leave everything else alone.
+Make the screen easier to use, one round at a time, prove it with pictures, check with the person after each review round, and leave everything else alone.
 
 This skill runs three others in full, **from their original files**: Impeccable (the critique, its playbooks, its checker and measures), Taste Skill (direction, copy, its page and copy checks) and Humanizer (every word on the screen reads as if a person wrote it). `scripts/sources.mjs` fetches them whole, at a pinned commit. The files in `references/` say how to combine them and what to do for screens people work in; they are not a substitute for the originals. [references/sources.md](references/sources.md) says which original to read at which step and which of their instructions do not apply here. See NOTICE.md.
 
@@ -52,8 +52,8 @@ Every plan or task list made from this skill names these, each as its own line:
 - the instruments, before and after every round
 - the original Impeccable playbook read before each kind of fix, and its `craft-floor.md` before any edit
 - the independent grade by a new reader every round
-- the stop: top mark on every scored question, or only the owner can lift what is left
-- the limit: 40 turns, or 50 for a redesign, unless the person set another. It is already set, so do not ask for one
+- the check with the person after each review round, as a pop-up; no next round without their yes
+- one round, unless the person asks for more
 
 0. **Open the loop.** Run these two together, and read what they print: past lessons, faults that came back, and whether any source has moved on. If another live session works on the same product or on this skill, agree first who edits which files.
    `node scripts/loop.mjs start --skill ui-ux-improvement --on "<what>"` and `node scripts/sources.mjs --check`
@@ -80,7 +80,7 @@ Every plan or task list made from this skill names these, each as its own line:
 6. **Prove.** Take the same pictures again (`--compare <the first folder>` lists every control that was lost or changed), repeat the task by keyboard, try the edge cases and run the tool's tests. Then run every part again on the new look: instruments (with `--compare <the last run>`), Taste pass, Humanizer pass, Impeccable critique, independent grade. Where the tool has tests, add a check for each fix. A check written for a fix often finds that the fix is wrong. A passing check shows the fix does what was meant, not that it is better: look at the picture beside the old one too. When a finding asks for a bigger or closer view, keep the whole picture as the first view and make closer a choice. Check at 390, 360 and 320 wide that every control or label added this round overlaps nothing and is not cut off. On a phone, tap each choice and read whether what it changed is still on screen: measure it, a full-page picture does not show it. Press Send with a wrong value still in the box you are leaving, holding the mouse down a moment: a message that appears can move the button and lose the press. List everything the screen remembers (drafts, the last choice, values in the address, a kept file). For each: change it on another page, come back by link, by Back and by reload, and read what is shown and what is sent.
    Then walk each of the visitor's tasks with a small script that fills in, breaks, reloads and sends (to a local copy that refuses posts), at every size it ships in, the smallest included. Where the screen makes a claim that can be measured ("drawn to scale", a total, a count, a headline that says what a demo will show), the script measures it. Keep it in the project and run it after every round.
 7. **Weakest view.** Find the worst state or size left and fix that before stopping.
-8. **Go round again.** For every question still below 4, list the findings that hold it down, fix them, and prove again. Handing a finding to the owner does not finish it. See "When to stop".
+8. **Check with the person.** The reader's report is in: stop building and ask. See "After each review round". Only their yes starts another round, on the findings they agreed to.
 9. **Close the loop.** Before the report. See "Every run improves this skill".
 
 Try an idea by injecting CSS into the running screen before building it. List what got worse beside what got better.
@@ -93,16 +93,32 @@ The request says what bothers someone. It rarely says who uses the screen, what 
 
 1. **Look and read first.** Open the screen and do the task. Read the project's records (`CLAUDE.md`, `DECISIONS.md`, `TODO.md`, earlier reviews) and `house/`.
 2. **Write the brief** in a few plain lines: who uses it, the one task, where they get stuck now, what success looks like, how far to go, what must stay. Mark each line as *known* (say where from) or *assumed*. These lines are what every later choice is judged against, and they go to the independent reader too.
-3. **Ask only what is the owner's.** That is: spending money, deleting something for good, replacing their brand or look, or a fact only they have. Put it as one question, as a pop-up (AskUserQuestion) where there is one, with the context, two to four answers and the default marked. Everything else gets the most sensible answer, written down as assumed: who the visitor is, which design to build and whether to work on a copy are yours to decide. The limit is in "When to stop".
-4. **Carry on.** Do not wait for the brief to be approved, and do not wait for an answer while there is work that does not depend on it. If nobody answers, take the default: keep the present brand, spend nothing, delete nothing, leave the missing fact out rather than invent it. Go through the whole loop, a redesign included, and list what was assumed so the owner can reverse it.
+3. **Ask only what is the owner's.** That is: spending money, deleting something for good, replacing their brand or look, or a fact only they have. Put it as one question, as a pop-up (AskUserQuestion) where there is one, with the context, two to four answers and the default marked. Everything else gets the most sensible answer, written down as assumed: who the visitor is, which design to build and whether to work on a copy are yours to decide. Whether to go another round is always theirs ("After each review round").
+4. **Carry on.** Do not wait for the brief to be approved, and do not wait for an answer while there is work that does not depend on it. If nobody answers, take the default: keep the present brand, spend nothing, delete nothing, leave the missing fact out rather than invent it. Go through one whole round, a redesign included, and list what was assumed so the owner can reverse it. Another round is the one thing that does wait.
 
 If the owner asks to be consulted first, or a tool's own rules require approval for a kind of change, do that. When an answer or a correction arrives, change the brief and whatever it affects. A `/goal` with its brief filled in, or an `/objective` contract, is already the brief.
 
-## When to stop
+## After each review round
 
-Stop when the independent reader gives every scored question a 4, or says for each one below 4 that only the owner can lift it. Only the limit below can end it sooner: not a good score, not a flat round, not "the rest is minor". A run that fixes the easy findings and reports the rest has not done the job.
+A review round ends when a separate reader's report comes back, the first one included. Then stop building and check with the person. A run is one round (review, fix, review) unless they ask for more: ask after the first review which findings to fix, and after the second whether to stop. A `/goal` the person typed already says yes to its one round, so it asks only at the end.
 
-**These are not stops.** Do the thing on the right and keep going. A plan that lists any of them as a reason to stop is wrong.
+**Ask in a pop-up** (AskUserQuestion, or the end-of-turn box), one question they can answer without reading anything else:
+
+- which screen, and the score before and now
+- what got better, in a few plain words, with the picture
+- the findings left that a person would notice, worst first, three at most, and how many smaller ones there are
+- what another round costs, going by how long the last one took
+- the choices, yours marked (Recommended): **Stop here**, **One more round** on the findings named, or **Just fix** one or two of them, with no new review
+
+Recommend another round only while a P0 or P1 is open, or a finding is left that a daily user meets every day. Otherwise recommend stopping.
+
+**The score finds faults; it is not the target.** A strict reader writes a new list every time. Scores level off between about 26 and 32 of 40, however many rounds are run, so never go on to reach 40. After the first review, pick the few changes that matter most and make them right at every size, theme and state, instead of many made halfway.
+
+**While waiting,** leave the work in a state that can be used: tests pass, nothing half-built, pictures and records done. No answer is not a yes: do not start another round.
+
+**A session started by another session** does not ask the person. It stops after its round and reports the same points to the session that started it, which asks once for all of them.
+
+**These are not reasons to stop in the middle of a round.** Do the thing on the right and finish the round.
 
 | What happens | What to do |
 |---|---|
@@ -111,21 +127,16 @@ Stop when the independent reader gives every scored question a 4, or says for ea
 | No separate reader can be started | Review it yourself, write "not independent" beside the score, carry on |
 | Two readers disagree on taste | The written brief decides; put it in the next reader's settled choices |
 | A fix would change a calculated value or an owner's claim | Do not make that fix; find another, carry on |
-| Several rounds have gone by, or the score stood still | Start the next round, up to the limit |
-
-Strict readers often level off near 32 of 40, with a new list of small faults each time. That is expected. The rule was put to the owner after two such runs, and it stays: keep fixing until the limit, then report the levelled score as it is.
-
-**The limit.** 40 turns, or 50 for a redesign, the same as the `/goal` templates, unless the person set another. Reaching it is not finishing: say "stopped at the limit", with each round's score, what is left and why.
 
 **Build it, then list it.** If a fix changes the owner's wording, a label or a name, build the safest version and list it so they can reverse it. Do not leave it as a question. Leave a finding to the owner only when it cannot be built without something only they have: a fact or figure, a claim about their own work, a decision the project's records have settled, a change of brand, money, or a product the screen copies as it is. Put those to them as one question at the end, each with the scored question it holds down.
 
 If a question is held down only by something that cannot be tried on this computer, say what it is and how to check it. Do not count it as passed.
 
-**Your own score is not the result.** The reported score comes from a reader who did not build the screen and has not seen the builder's notes or any earlier score: a new subagent or another model, given the brief in [grader-brief.md](references/grader-brief.md), the pictures, the running screen and the code. Where it is lower than yours, its findings are the next round. If no separate reader can be started, say "not independent" beside the score wherever it is quoted.
+**Your own score is not the result.** The reported score comes from a reader who did not build the screen and has not seen the builder's notes or any earlier score: a new subagent or another model, given the brief in [grader-brief.md](references/grader-brief.md), the pictures, the running screen and the code. Where it is lower than yours, its score is the one to report. If no separate reader can be started, say "not independent" beside the score wherever it is quoted.
 
 **Each round, a new reader.** Never raise a score to finish. A point with no visible change on the picture is not a point.
 
-- Each new reader finds a new list, so the score can stand still for a round while the product gets better. Report the score and the list both, and keep going.
+- Each new reader finds a new list, so the score can stand still for a round while the product gets better. Report the score and the list both.
 - Give every reader the same brief: the settled choices of the project, what on the machine is not the product's fault, and how to measure (a tap target is what a tap lands on, not the drawn box).
 - If a reader contradicts an earlier one on a matter of taste, the written brief decides. Say so in the next reader's settled choices instead of swinging back and forth.
 - After each round, run every earlier check again before the next review: a fix can break the thing beside it.

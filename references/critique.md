@@ -158,4 +158,4 @@ If a person would ask a colleague about it, it is at least P1. For each question
 
 **When controls were moved, prove none was lost.** List every control's name, type, value and state before and after, and compare the two lists.
 
-After fixing, score again the same way and show both scores. A score that rose without a visible change on the picture is wrong. The target is every scored question at 4 (40 of 40 when all ten apply): keep going round by round ("When to stop" in SKILL.md). The person who made the fixes does not give the final score.
+After fixing, score again the same way and show both scores. A score that rose without a visible change on the picture is wrong. The score is there to find faults, not to reach 40: after each review round, check with the person ("After each review round" in SKILL.md). The person who made the fixes does not give the final score.

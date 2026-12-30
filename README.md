@@ -33,7 +33,7 @@ To update, run `git pull` in the folder you cloned into.
 - "Review this screen", "this form is confusing" or "make this easier to use".
 - It looks at the screen and the project's records, writes down what it assumes, and gets on with it. It asks only about money, permanent deletes, your brand, or a fact only you have.
 - For a major change it draws four designs, chooses one, says why and builds it. You can pick another.
-- It keeps going until a separate reader gives every question the top mark, or only you can lift what is left. Then it lists every choice it made for you, so you can reverse any of them.
+- After each review round it stops and asks you: stop here, one more round, or just fix the few things you pick. It lists every choice it made for you, so you can reverse any of them.
 - Each run records what it missed or got wrong and changes the skill so it does not happen again. The records stay in `~/.claude/skill-loop` on your computer.
 - "Write me a /goal for the settings page". Paste what comes back.
 
