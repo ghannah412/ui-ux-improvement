@@ -36,7 +36,7 @@ node scripts/look.mjs "<file or address>" --out <new folder> --open --checker <C
 | `--sizes` | Window sizes, in place of the ones above. For a tool in a browser that never ships to a phone, use `--sizes 1920x1080,1080x1920` and say so in the report. Under 768 px wide counts as a phone |
 | `--themes`, `--floor`, `--tabs` | Light or dark, smallest text allowed, how many Tab presses to follow |
 
-**A desktop window:** start a separate copy with `--remote-debugging-port=<port>` and its own data folder, put it in the state to check, then use `--attach <port>` in place of the address (`--target` picks a window by title). It looks at that state at each size, does not reload or close the window, and shows the theme the window is in.
+**A desktop window:** start a separate copy with `--remote-debugging-port=<port>` and its own data folder, put it in the state to check, then use `--attach <port>` in place of the address (`--target` picks a window by title). It looks at that state at each size, does not reload or close the window, and shows the theme the window is in. If the tool has a page test that builds sample data, copy the test, make the copy wait on a hold file just before its last section, and attach to that window; the reader can use the same one.
 
 **A blank or half-loaded page passes every check.** The script warns when a page has almost no words. Still open the pictures before trusting a clean result; slow pages need `--do "new Promise((r) => setTimeout(r, 5000))"`.
 
